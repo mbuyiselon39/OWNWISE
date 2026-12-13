@@ -53,7 +53,7 @@ jobs:
           const styles = [...html.matchAll(/<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"/g)].map((m) => m[1]);
           if (!scripts.length || !styles.length) throw new Error('Built app JavaScript or stylesheet is missing.');
           for (const asset of [...scripts, ...styles]) {
-            const path = 'dist/' + asset.replace(/^\\//, '');
+            const path = 'dist/' + (asset.startsWith('/') ? asset.slice(1) : asset);
             if (!existsSync(path)) throw new Error('Missing built asset: ' + path);
           }
           if (!html.includes('data-app-fallback')) throw new Error('Readable homepage fallback is missing.');
