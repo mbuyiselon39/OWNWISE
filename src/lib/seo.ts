@@ -581,6 +581,20 @@ export function applySeo(route: PageRoute, lesson?: Lesson) {
   };
 
   set('meta[name="description"]', 'content', description);
+  set('meta[name="robots"]', 'content',
+    ['dashboard', 'search', 'not-found'].includes(route) ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1');
+  const languageLink = document.head.querySelector('link[rel="alternate"][hreflang="en-ZA"]') as HTMLLinkElement | null;
+  const regionalLink = languageLink ?? document.createElement('link');
+  regionalLink.rel = 'alternate';
+  regionalLink.hreflang = 'en-ZA';
+  regionalLink.href = canonical;
+  if (!languageLink) document.head.appendChild(regionalLink);
+  const defaultLink = document.head.querySelector('link[rel="alternate"][hreflang="x-default"]') as HTMLLinkElement | null;
+  const fallbackLink = defaultLink ?? document.createElement('link');
+  fallbackLink.rel = 'alternate';
+  fallbackLink.hreflang = 'x-default';
+  fallbackLink.href = canonical;
+  if (!defaultLink) document.head.appendChild(fallbackLink);
   set('meta[name="keywords"]', 'content', (lesson ? lesson.objectives.join(', ') : meta.keywords.join(', ')));
   set('link[rel="canonical"]', 'href', canonical);
   set('meta[property="og:title"]', 'content', title);
@@ -588,6 +602,10 @@ export function applySeo(route: PageRoute, lesson?: Lesson) {
   set('meta[property="og:url"]', 'content', canonical);
   set('meta[property="og:type"]', 'content', meta.type ?? (lesson ? 'article' : 'website'));
   set('meta[property="og:locale"]', 'content', 'en_ZA');
+  set('meta[property="og:image"]', 'content', `${SITE}/images/library-hero.jpg`);
+  set('meta[property="og:image:alt"]', 'content', 'OwnWise Academy South African investor education library');
+  set('meta[name="twitter:image"]', 'content', `${SITE}/images/library-hero.jpg`);
+  set('meta[name="twitter:image:alt"]', 'content', 'OwnWise Academy South African investor education library');
   set('meta[name="twitter:title"]', 'content', title);
   set('meta[name="twitter:description"]', 'content', description);
   set('meta[name="twitter:card"]', 'content', 'summary_large_image');
