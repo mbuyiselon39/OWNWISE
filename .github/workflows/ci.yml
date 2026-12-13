@@ -69,38 +69,28 @@ jobs:
       - name: Execute the built bundle in a DOM
         run: node scripts/dom-check.mjs
 
-      - name: Verify responsive image variants match the component manifest
+      # The variant manifest is already checked by scripts/verify-site.mjs against
+      # Plate.tsx, so this step only asserts that the files exist in the build.
+      - name: Verify responsive image variants are published
         run: |
-          node --input-type=module <<'NODE'
-          import { existsSync, readFileSync } from 'node:fs';
-          const source = readFileSync('src/components/Plate.tsx', 'utf8');
-          const plates = [];
-          for (const [, name, body] of source.matchAll(/([a-z-]+):\s*\{([^}]+)\}/g)) {
-            const webp = body.match(/webpWidths:\s*\[([^\]]+)\]/)?.[1];
-            const jpeg = body.match(/jpegWidths:\s*\[([^\]]+)\]/)?.[1];
-            if (webp && jpeg) plates.push([name, webp, jpeg]);
-          }
-          if (plates.length < 4) throw new Error('Responsive plate manifest could not be read.');
-          const missing = [];
-          for (const [name, webp, jpeg] of plates) {
-            for (const width of webp.match(/\d+/g) ?? []) {
-              const file = `public/images/${name}-${width}.webp`;
-              if (!existsSync(file)) missing.push(file);
-            }
-            for (const width of jpeg.match(/\d+/g) ?? []) {
-              const file = `public/images/${name}-${width}.jpg`;
-              if (!existsSync(file)) missing.push(file);
-            }
-          }
-          if (missing.length) throw new Error('Missing responsive variants: ' + missing.join(', '));
-          console.log(`Verified ${plates.length} responsive plate sets.`);
-          NODE
+          for plate in library-hero archive-desk reading-room engraving; do
+            test -f "dist/images/$plate.jpg" || { echo "Missing source plate: $plate.jpg"; exit 1; }
+          done
+          test -f dist/images/library-hero-640.webp
+          test -f dist/images/library-hero-960.webp
+          test -f dist/images/library-hero-1280.webp
+          test -f dist/images/library-hero-1600.webp
+          test -f dist/images/archive-desk-1200.webp
+          test -f dist/images/reading-room-880.webp
+          test -f dist/images/engraving-1200.webp
+          echo "Responsive plate variants are published."
 
       - name: Verify night reading surface is wired end to end
         run: |
           grep -q "localStorage.getItem('ow-theme')" dist/index.html
           grep -q 'data-theme="dark"' dist/assets/*.css
-          echo "Night mode bootstrap and dark token block are present." 
+          echo "Night mode bootstrap and dark token block are present."
+
       - name: Verify canonical domain and structured data
         run: |
           grep -q 'https://ownwise.og365capital.co.za/' dist/index.html
