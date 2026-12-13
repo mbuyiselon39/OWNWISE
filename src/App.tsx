@@ -25,7 +25,7 @@ import { WING_BY_ROUTE, lessonPathForSchool } from './data/library';
 import { DownloadsPage } from './pages/DownloadsPage';
 import { lessonBySlug } from './data/lessons';
 import { SEO, applySeo } from './lib/seo';
-import { hashFor, routeFromPath, lessonSlugFromPath } from './lib/routeMap';
+import { pathFor, routeFromPath, lessonSlugFromPath } from './lib/routeMap';
 
 function readLessonSlug(): string | null {
   const fromPath = lessonSlugFromPath(window.location.pathname);
@@ -36,11 +36,15 @@ function readLessonSlug(): string | null {
 
 function readRoute(): PageRoute {
   if (readLessonSlug()) return 'lesson';
-  const fromPath = routeFromPath(window.location.pathname);
-  if (fromPath && fromPath !== 'home') return fromPath;
-  const raw = window.location.hash;
-  if (!raw || raw === '#' || raw === '#/') return 'home';
-  return routeFromPath(raw) ?? 'not-found';
+
+  // Keep old hash URLs working, but make canonical pathname URLs authoritative
+  // for all newly generated links and browser history.
+  const rawHash = window.location.hash;
+  if (rawHash && rawHash !== '#' && rawHash !== '#/') {
+    return routeFromPath(rawHash) ?? 'not-found';
+  }
+
+  return routeFromPath(window.location.pathname) ?? 'not-found';
 }
 
 function readQuery(): string {
@@ -79,8 +83,13 @@ export function App() {
   const navigate = useCallback((p: PageRoute) => {
     setPage(p);
     if (p !== 'lesson') setLessonSlug(null);
-    const next = p === 'search' && query ? `#/search/?q=${encodeURIComponent(query)}` : hashFor(p);
-    if (window.location.hash !== next) window.history.pushState(null, '', next);
+    const next = p === 'search' && query
+      ? `${pathFor(p)}?q=${encodeURIComponent(query)}`
+      : pathFor(p);
+    const current = `${window.location.pathname}${window.location.search}`;
+    if (current !== next || window.location.hash) {
+      window.history.pushState(null, '', next);
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [query]);
 
@@ -88,8 +97,11 @@ export function App() {
   const openLesson = useCallback((l: Lesson) => {
     setLessonSlug(l.slug);
     setPage('lesson');
-    const next = `#${lessonPathForSchool(l.schoolId, l.slug)}`;
-    if (window.location.hash !== next) window.history.pushState(null, '', next);
+    const next = lessonPathForSchool(l.schoolId, l.slug);
+    const current = `${window.location.pathname}${window.location.search}`;
+    if (current !== next || window.location.hash) {
+      window.history.pushState(null, '', next);
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
     setToast(`Opened: ${l.title}`);
     setTimeout(() => setToast(null), 2400);

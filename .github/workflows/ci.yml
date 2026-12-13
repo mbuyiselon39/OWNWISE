@@ -60,6 +60,8 @@ jobs:
           if (html.includes('/src/main.tsx')) throw new Error('Uncompiled development entry point found in production HTML.');
           console.log('Verified application entry, stylesheet, and readable homepage fallback.');
           NODE
+      - name: Verify route, lesson, image and publishing coverage
+        run: node scripts/verify-site.mjs
       - name: Verify canonical domain and structured data
         run: |
           grep -q 'https://ownwise.og365capital.co.za/' dist/index.html
