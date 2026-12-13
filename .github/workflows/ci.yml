@@ -1,0 +1,49 @@
+name: OwnWise CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ownwise-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Build production site
+        run: npm run build
+      - name: Verify static discovery assets
+        run: |
+          test -f dist/index.html
+          test -f dist/robots.txt
+          test -f dist/sitemap.xml
+          test -f dist/ads.txt
+          test -f dist/llms.txt
+          test -f dist/manifest.json
+          test -f dist/_headers
+          test -f dist/_redirects
+      - name: Upload production build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ownwise-production-dist
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
