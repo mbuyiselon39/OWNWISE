@@ -88,7 +88,8 @@ jobs:
       - name: Verify night reading surface is wired end to end
         run: |
           grep -q "localStorage.getItem('ow-theme')" dist/index.html
-          grep -q 'data-theme="dark"' dist/assets/*.css
+          # The minifier drops quotes around attribute selectors, so accept both.
+          grep -Eq 'data-theme=("dark"|dark)' dist/assets/*.css
           echo "Night mode bootstrap and dark token block are present."
 
       - name: Verify canonical domain and structured data
