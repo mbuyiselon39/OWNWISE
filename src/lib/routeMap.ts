@@ -201,7 +201,7 @@ export function routeFromPath(raw: string | undefined | null): PageRoute | null 
 
 /** Absolute canonical URL, used for <link rel="canonical">. */
 export const absoluteCanonical = (route: PageRoute): string => {
-  const site = 'https://ownwise.academy';
+  const site = 'https://ownwise.og365capital.co.za';
   return route === 'home' ? `${site}/` : `${site}${pathFor(route)}`;
 };
 

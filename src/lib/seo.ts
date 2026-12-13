@@ -4,7 +4,7 @@ import { LESSONS } from '../data/lessons';
 import { GLOSSARY_ALL, FAQS_ALL } from '../data/glossary';
 import { ROUTE_PATHS, absoluteCanonical } from './routeMap';
 
-const SITE = 'https://ownwise.academy';
+const SITE = 'https://ownwise.og365capital.co.za';
 const ORG_ID = `${SITE}/#organization`;
 const SITE_ID = `${SITE}/#website`;
 

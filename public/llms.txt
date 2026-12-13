@@ -2,7 +2,7 @@
 
 > A free, South African investor-education library explaining how money, companies, shares, funds, markets and portfolios work. Educational content only; not personal financial advice or a recommendation to buy or sell any security.
 
-Canonical website: https://ownwise.academy/
+Canonical website: https://ownwise.og365capital.co.za/
 Primary language: English (South Africa), en-ZA
 Primary audience: South African learners, investors and organisations seeking financial education.
 Cost: Free access to the educational library and learning tools.
@@ -21,47 +21,47 @@ Cost: Free access to the educational library and learning tools.
 
 ## Start here
 
-- https://ownwise.academy/
-- https://ownwise.academy/orientation/
-- https://ownwise.academy/study-paths/
-- https://ownwise.academy/library/
+- https://ownwise.og365capital.co.za/
+- https://ownwise.og365capital.co.za/orientation/
+- https://ownwise.og365capital.co.za/study-paths/
+- https://ownwise.og365capital.co.za/library/
 
 ## Main collections
 
-- https://ownwise.academy/library/foundations/
-- https://ownwise.academy/library/instruments/
-- https://ownwise.academy/library/technical-analysis/
-- https://ownwise.academy/library/fundamental-analysis/
-- https://ownwise.academy/library/trading-frameworks/
-- https://ownwise.academy/library/long-term-investing/
-- https://ownwise.academy/library/behaviour-and-protection/
-- https://ownwise.academy/library/catalogue/
+- https://ownwise.og365capital.co.za/library/foundations/
+- https://ownwise.og365capital.co.za/library/instruments/
+- https://ownwise.og365capital.co.za/library/technical-analysis/
+- https://ownwise.og365capital.co.za/library/fundamental-analysis/
+- https://ownwise.og365capital.co.za/library/trading-frameworks/
+- https://ownwise.og365capital.co.za/library/long-term-investing/
+- https://ownwise.og365capital.co.za/library/behaviour-and-protection/
+- https://ownwise.og365capital.co.za/library/catalogue/
 
 ## Reference and practice
 
-- https://ownwise.academy/reference/
-- https://ownwise.academy/reference/glossary/
-- https://ownwise.academy/reference/calculators/
-- https://ownwise.academy/reference/market-terminal/
-- https://ownwise.academy/practice/paper-trading/
-- https://ownwise.academy/practice/portfolio-lab/
-- https://ownwise.academy/practice/company-analysis/
-- https://ownwise.academy/practice/financial-statements/
-- https://ownwise.academy/archives/
+- https://ownwise.og365capital.co.za/reference/
+- https://ownwise.og365capital.co.za/reference/glossary/
+- https://ownwise.og365capital.co.za/reference/calculators/
+- https://ownwise.og365capital.co.za/reference/market-terminal/
+- https://ownwise.og365capital.co.za/practice/paper-trading/
+- https://ownwise.og365capital.co.za/practice/portfolio-lab/
+- https://ownwise.og365capital.co.za/practice/company-analysis/
+- https://ownwise.og365capital.co.za/practice/financial-statements/
+- https://ownwise.og365capital.co.za/archives/
 
 ## Trust, policies and governance
 
-- https://ownwise.academy/about/
-- https://ownwise.academy/help/
-- https://ownwise.academy/privacy/
-- https://ownwise.academy/terms/
-- https://ownwise.academy/accessibility/
-- https://ownwise.academy/policies/
+- https://ownwise.og365capital.co.za/about/
+- https://ownwise.og365capital.co.za/help/
+- https://ownwise.og365capital.co.za/privacy/
+- https://ownwise.og365capital.co.za/terms/
+- https://ownwise.og365capital.co.za/accessibility/
+- https://ownwise.og365capital.co.za/policies/
 
 ## Machine-readable discovery
 
-- Sitemap: https://ownwise.academy/sitemap.xml
-- Robots: https://ownwise.academy/robots.txt
+- Sitemap: https://ownwise.og365capital.co.za/sitemap.xml
+- Robots: https://ownwise.og365capital.co.za/robots.txt
 - Structured data: Schema.org JSON-LD is provided in the site document and enhanced per route by the application.
 
 ## Editorial and safety notes
