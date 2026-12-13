@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.vite/
+.DS_Store
+*.local
+*.log
+
+# Temporary artefacts from the smoke test and image build
+node_modules/.ownwise-smoke-*
+public/images/*.preview.png

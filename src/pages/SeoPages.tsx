@@ -350,7 +350,7 @@ export const SearchPage: React.FC<{
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Try: market capitalisation, rights offer, dividend, AGM, scam"
-              className="w-full border border-paper/25 bg-paper/[0.08] py-3 pl-10 pr-4 text-[14px] text-paper placeholder:text-paper/40 focus:border-brass focus:outline-none"
+              className="w-full border border-paper/25 bg-paper/[0.08] py-3 pl-10 pr-4 text-[14px] text-paper placeholder:text-paper/40 focus:border-brass focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/45 focus-visible:ring-offset-1"
             />
           </div>
           {q && <p className="mt-3 font-mono-num text-[11px] text-paper/55">{total} results for “{q}”</p>}
@@ -554,6 +554,9 @@ export const AccessibilityPage: React.FC = () => (
         'Charts and diagrams carry either a text alternative or an adjacent table equivalent.',
         'Touch targets of at least 24 by 24 CSS pixels, and 44px on primary actions.',
         'Scalable text with a 16px base size and line lengths held to a comfortable reading measure.',
+        'A night reading surface, with the choice remembered and applied before the first paint, and a print stylesheet that always resolves to paper.',
+        'Dialogs trap keyboard focus, close on Escape, lock background scrolling and return focus to the control that opened them.',
+        'Search results are announced through a live region with a visible result count, and the search field is a labelled combobox.',
       ]}
     />
     <PolicyBlock

@@ -241,6 +241,10 @@
 }
 .animate-live-dot { animation: owPulse 2s ease-in-out infinite; }
 
+/* ---------- Overlay scroll lock ---------- */
+/* A dialog must not scroll the collection underneath it. */
+body.ow-overlay-open { overflow: hidden; }
+
 /* ---------- Long-form reading ---------- */
 .prose-ow p { margin-bottom: 1rem; }
 .prose-ow strong { font-weight: 700; }
@@ -279,6 +283,9 @@
 .on-dark .bg-accent-strong { background-color: var(--ow-brass-light); color: var(--ow-oxford-deep); }
 .on-dark .hover\:bg-accent-strong:hover { background-color: var(--ow-brass-light); }
 .on-dark .hover\:bg-accent:hover { background-color: var(--ow-brass-light); }
+.on-dark .bg-accent .text-white,
+.on-dark .bg-accent-strong .text-white { color: var(--ow-oxford-deep); }
+.on-dark .text-white\/85 { color: rgb(252 250 245 / 0.85); }
 
 .on-dark .border-accent { border-color: var(--ow-brass); }
 .on-dark .border-l-accent { border-left-color: var(--ow-brass); }
@@ -290,14 +297,80 @@
    when the fill becomes brass, otherwise the label would disappear. */
 .on-dark .bg-accent.text-white { color: var(--ow-oxford-deep); }
 
+/* ==========================================================================
+   NIGHT READING SURFACE
+   --------------------------------------------------------------------------
+   In the dark theme the brand colours are re-pointed to lighter values so that
+   they read as *text* on a deep surface. When the same token is used as a
+   *fill* underneath white button labels, that light value would fail contrast.
+   Fills therefore keep the day values in night mode; only their labels stay
+   white. Text uses the light tokens, fills use the deep ones. One rule, and
+   every existing `bg-forest text-white` button stays legible.
+   ========================================================================== */
+[data-theme="dark"] .bg-accent { background-color: #2f5d46; }
+[data-theme="dark"] .bg-accent-strong { background-color: #244836; }
+[data-theme="dark"] .hover\:bg-accent:hover { background-color: #244836; }
+[data-theme="dark"] .hover\:bg-accent-strong:hover { background-color: #1d3a2c; }
+[data-theme="dark"] .bg-forest { background-color: #2f5d46; }
+[data-theme="dark"] .bg-forest-deep { background-color: #244836; }
+[data-theme="dark"] .bg-burgundy { background-color: #6e2b38; }
+[data-theme="dark"] .bg-burgundy-deep { background-color: #52202a; }
+[data-theme="dark"] .bg-navy { background-color: #1d3557; }
+[data-theme="dark"] .bg-sage-ink { background-color: #2e6b4f; }
+[data-theme="dark"] .bg-rose-ink { background-color: #6e2b38; }
+[data-theme="dark"] .bg-brass { background-color: #c2a05a; color: #0e1a2e; }
+[data-theme="dark"] .bg-brass-light { background-color: #d8be8a; color: #0e1a2e; }
+/* Headings inside a tinted panel were set to the day-only brand ink values.
+   Re-point them to the light brand ink so they clear contrast on dark tints. */
+[data-theme="dark"] .text-brass-ink { color: #d9be85; }
+[data-theme="dark"] .text-forest { color: #8fc2a9; }
+[data-theme="dark"] .text-burgundy { color: #d89aa5; }
+[data-theme="dark"] .text-navy { color: #9db8d8; }
+[data-theme="dark"] .text-sage-ink { color: #a9d2bc; }
+[data-theme="dark"] .text-rose-ink { color: #e7b3bb; }
+[data-theme="dark"] .text-slate-ink { color: #a8c6e2; }
+[data-theme="dark"] .border-forest { border-color: #8fc2a9; }
+[data-theme="dark"] .border-burgundy { border-color: #d89aa5; }
+/* Soft tinted panels sit on the surface, not on the page. */
+[data-theme="dark"] .bg-sage,
+[data-theme="dark"] .bg-rose,
+[data-theme="dark"] .bg-brass-tint,
+[data-theme="dark"] .bg-slate-tint { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.04); }
+/* The paper texture is a warm wash; on a dark surface it must not glow. */
+[data-theme="dark"] .ow-paper-texture {
+  background-image:
+    radial-gradient(1200px 480px at 12% -10%, rgba(194, 160, 90, 0.10), transparent 62%),
+    radial-gradient(900px 420px at 92% 0%, rgba(143, 194, 169, 0.06), transparent 64%);
+}
+/* Images sit under an oxford wash; deepen it slightly so plates do not glare. */
+[data-theme="dark"] .ow-frame img { filter: brightness(0.92) saturate(0.95); }
+
 /* ---------- Print: worksheets and lesson pages ---------- */
+/* Print always resolves to paper, even if the reader is in night mode. */
 @media print {
+  :root, [data-theme="dark"] {
+    --ow-paper: #ffffff;
+    --ow-surface: #ffffff;
+    --ow-subtle: #f4f1ea;
+    --ow-rule: #cfc7b6;
+    --ow-ink: #111111;
+    --ow-ink-soft: #222222;
+    --ow-muted: #444444;
+    --ow-faint: #555555;
+  }
+  [data-theme="dark"] .bg-accent, [data-theme="dark"] .bg-forest,
+  [data-theme="dark"] .bg-burgundy, [data-theme="dark"] .bg-navy {
+    background-color: #ffffff !important;
+    color: #111111 !important;
+    border: 1px solid #cfc7b6;
+  }
   header, footer, .no-print, [role="dialog"] { display: none !important; }
   body { background: #fff; color: #111; font-size: 11pt; }
   main { padding: 0 !important; animation: none !important; }
   article, section { break-inside: avoid-page; }
   h1, h2, h3 { break-after: avoid-page; }
-  a[href]::after { content: ""; }
+  /* Keep the URL visible on paper, where a reader cannot click through. */
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 8.5pt; color: #555; word-break: break-all; }
   a { color: #111; text-decoration: underline; }
   .ow-card, [class*="shadow"] { box-shadow: none !important; transform: none !important; }
   img { max-width: 100% !important; }
