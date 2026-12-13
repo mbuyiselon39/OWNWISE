@@ -1,0 +1,15 @@
+{
+  "id": "/",
+  "name": "OwnWise Academy",
+  "short_name": "OwnWise",
+  "description": "A free South African library of investor education.",
+  "lang": "en-ZA",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F7F5EF",
+  "theme_color": "#15243D",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
