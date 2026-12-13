@@ -916,8 +916,8 @@ export const LegalPage: React.FC = () => {
           </div>
 
           <p className="mt-8 text-[11.5px] text-faint leading-relaxed">
-            Document version 1.4.0. Published 12 January 2026. Last reviewed 4 October 2026. Next
-            scheduled review 4 April 2027. Jurisdiction: South Africa.
+            Document version 1.5.0. Published 12 January 2026. Last reviewed 4 December 2026. Next
+            scheduled review 4 June 2027. Jurisdiction: South Africa.
           </p>
         </div>
       </section>

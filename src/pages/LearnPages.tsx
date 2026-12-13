@@ -1156,7 +1156,7 @@ export const HelpPage: React.FC<{ onNavigate: (p: PageRoute) => void }> = ({ onN
         </div>
 
         <p className="mt-8 text-[11.5px] text-faint leading-relaxed">
-          Last reviewed: 4 October 2026. Next scheduled review: 4 April 2027. Content is educational
+          Last reviewed: 4 December 2026. Next scheduled review: 4 June 2027. Content is educational
           only and is not financial, legal or tax advice.
         </p>
       </div>

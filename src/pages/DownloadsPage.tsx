@@ -174,7 +174,7 @@ export const DownloadsPage: React.FC<Props> = ({ onNavigate, onOpenLesson }) => 
             </button>
           </div>
           <p className="mt-5 font-mono-num text-[10px] uppercase tracking-[0.16em] text-paper/50">
-            No account · No email · Files generated locally · Revised 4 October 2026
+            No account · No email · Files generated locally · Revised 4 December 2026
           </p>
         </div>
       </section>

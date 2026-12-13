@@ -187,7 +187,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <span className="h-3 w-px bg-paper/20" aria-hidden="true" />
               <span>Free to read</span>
               <span className="h-3 w-px bg-paper/20" aria-hidden="true" />
-              <span>Revised October 2026</span>
+              <span>Revised December 2026</span>
             </div>
           </div>
 
@@ -327,7 +327,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               </dl>
               <RuleOrnament className="mt-6" />
               <p className="mt-4 text-[11px] leading-relaxed text-muted">
-                Revised 4 October 2026 · Next scheduled review April 2027 · Jurisdiction: South Africa.
+                Revised 4 December 2026 · Next scheduled review April 2027 · Jurisdiction: South Africa.
               </p>
             </Reveal>
           </div>

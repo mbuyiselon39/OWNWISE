@@ -301,7 +301,7 @@ export const LibraryPage: React.FC<{ onNavigate: (p: PageRoute) => void; onOpenS
             cycle and carries a named owner, reviewer and review date. Reference material states its assumptions.
             Practice rooms use fictional prices throughout. Archives distinguish verifiable public fact from
             hypothetical illustration. Nothing in the collection recommends a security, and nothing promises a
-            return. Last revised 4 October 2026.
+            return. Last revised 4 December 2026.
           </p>
         </div>
       </section>

@@ -45,7 +45,7 @@ const PolicyShell: React.FC<{
         <h1 className="mt-5 font-editorial text-3xl sm:text-5xl leading-[1.08]">{title}</h1>
         <p className="mt-4 text-[14.5px] leading-relaxed text-paper/75">{intro}</p>
         <p className="mt-5 font-mono-num text-[10px] uppercase tracking-[0.16em] text-paper/50">
-          Last reviewed 4 October 2026 · Next review 4 April 2027 · South Africa
+          Last reviewed 4 December 2026 · Next review 4 June 2027 · South Africa
         </p>
       </div>
     </section>
