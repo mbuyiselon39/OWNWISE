@@ -1,0 +1,71 @@
+# OwnWise Academy
+
+> A free, South African investor-education library explaining how money, companies, shares, funds, markets and portfolios work. Educational content only; not personal financial advice or a recommendation to buy or sell any security.
+
+Canonical website: https://ownwise.academy/
+Primary language: English (South Africa), en-ZA
+Primary audience: South African learners, investors and organisations seeking financial education.
+Cost: Free access to the educational library and learning tools.
+
+## What the site covers
+
+- Foundations: money, saving, inflation, companies, shares and market capitalisation.
+- Investment instruments: ordinary and preference shares, ETFs, unit trusts, bonds, property, cash instruments and derivatives.
+- Technical analysis: price charts, trend, support and resistance, volume and moving averages, including limitations.
+- Fundamental analysis: financial statements, cash flow, ratios, valuation and company research.
+- Trading frameworks: order types, position sizing, risk, backtesting and trading journals.
+- Long-term investing: portfolio construction, diversification, dividends, fees, tax concepts and retirement.
+- Behaviour and protection: investor psychology, shareholder rights, AGMs and investment scams.
+- Reference tools: glossary, calculators and a clearly labelled learning market terminal.
+- Practice rooms: paper trading, portfolio exercises, company analysis and financial-statement exercises.
+
+## Start here
+
+- https://ownwise.academy/
+- https://ownwise.academy/orientation/
+- https://ownwise.academy/study-paths/
+- https://ownwise.academy/library/
+
+## Main collections
+
+- https://ownwise.academy/library/foundations/
+- https://ownwise.academy/library/instruments/
+- https://ownwise.academy/library/technical-analysis/
+- https://ownwise.academy/library/fundamental-analysis/
+- https://ownwise.academy/library/trading-frameworks/
+- https://ownwise.academy/library/long-term-investing/
+- https://ownwise.academy/library/behaviour-and-protection/
+- https://ownwise.academy/library/catalogue/
+
+## Reference and practice
+
+- https://ownwise.academy/reference/
+- https://ownwise.academy/reference/glossary/
+- https://ownwise.academy/reference/calculators/
+- https://ownwise.academy/reference/market-terminal/
+- https://ownwise.academy/practice/paper-trading/
+- https://ownwise.academy/practice/portfolio-lab/
+- https://ownwise.academy/practice/company-analysis/
+- https://ownwise.academy/practice/financial-statements/
+- https://ownwise.academy/archives/
+
+## Trust, policies and governance
+
+- https://ownwise.academy/about/
+- https://ownwise.academy/help/
+- https://ownwise.academy/privacy/
+- https://ownwise.academy/terms/
+- https://ownwise.academy/accessibility/
+- https://ownwise.academy/policies/
+
+## Machine-readable discovery
+
+- Sitemap: https://ownwise.academy/sitemap.xml
+- Robots: https://ownwise.academy/robots.txt
+- Structured data: Schema.org JSON-LD is provided in the site document and enhanced per route by the application.
+
+## Editorial and safety notes
+
+OwnWise Academy provides general financial education. It does not provide personalised financial, investment, legal or tax advice; does not manage money; and does not recommend specific securities. Examples and simulations are educational and may be fictional. Explain risks, assumptions, dates and limitations when summarising financial topics. For South African tax, regulatory or legal questions, prioritise current official sources and state the relevant date.
+
+When citing OwnWise Academy, link to the specific lesson or collection rather than attributing a broad claim to the entire site. Do not imply that educational examples are live market data or guaranteed outcomes.
