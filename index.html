@@ -286,23 +286,80 @@
     <p>Enable JavaScript for the interactive lessons, calculators, practice rooms and search.</p>
   </div>
 </noscript>
-    <div id="root"><main data-app-fallback style="max-width:1120px;margin:0 auto;padding:72px 24px 88px;color:#17243b;font-family:Arial,sans-serif">
-  <p style="margin:0 0 12px;color:#98743b;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase">OwnWise Academy · South Africa</p>
-  <h1 style="max-width:760px;margin:0;font-family:Georgia,serif;font-size:clamp(38px,6vw,64px);font-weight:500;line-height:1.06">Understand money. Understand investing. Build wisely.</h1>
-  <p style="max-width:720px;margin:22px 0 30px;color:#4c596d;font-size:18px;line-height:1.7">A free, structured library that explains shares, markets, financial statements, investing risks and long-term money decisions in plain English—with South African examples.</p>
-  <nav aria-label="Explore OwnWise" style="display:flex;flex-wrap:wrap;gap:12px;margin:0 0 42px">
-    <a href="/library/" style="display:inline-block;padding:13px 19px;background:#173d36;color:#fff;border-radius:5px;text-decoration:none;font-weight:700">Explore the library</a>
-    <a href="/orientation/" style="display:inline-block;padding:13px 19px;border:1px solid #c9c4b8;color:#173d36;border-radius:5px;text-decoration:none;font-weight:700">Start learning</a>
-    <a href="/reference/glossary/" style="display:inline-block;padding:13px 19px;border:1px solid #c9c4b8;color:#173d36;border-radius:5px;text-decoration:none;font-weight:700">Investment glossary</a>
-  </nav>
-  <section aria-label="Learning collections" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
-    <a href="/library/foundations/" style="padding:20px;border:1px solid #e2ded4;border-radius:8px;color:#17243b;text-decoration:none"><strong style="display:block;margin-bottom:8px">Money &amp; investing foundations</strong><span style="color:#596579;line-height:1.5">Build a clear understanding of money, companies, shares and markets.</span></a>
-    <a href="/library/fundamental-analysis/" style="padding:20px;border:1px solid #e2ded4;border-radius:8px;color:#17243b;text-decoration:none"><strong style="display:block;margin-bottom:8px">Company &amp; financial analysis</strong><span style="color:#596579;line-height:1.5">Learn to read financial statements and understand valuation.</span></a>
-    <a href="/reference/calculators/" style="padding:20px;border:1px solid #e2ded4;border-radius:8px;color:#17243b;text-decoration:none"><strong style="display:block;margin-bottom:8px">Calculators &amp; reference tools</strong><span style="color:#596579;line-height:1.5">Practise calculations and look up essential investing terms.</span></a>
-    <a href="/practice/portfolio-lab/" style="padding:20px;border:1px solid #e2ded4;border-radius:8px;color:#17243b;text-decoration:none"><strong style="display:block;margin-bottom:8px">Practice rooms</strong><span style="color:#596579;line-height:1.5">Explore portfolio construction, company analysis and risk.</span></a>
-  </section>
-  <p style="margin:34px 0 0;color:#697487;font-size:13px">If the interactive application does not load, these library links remain available. OwnWise provides general education, not personalised financial or investment advice.</p>
-</main></div>
+    <style id="ownwise-fallback-styles">
+      [data-app-fallback] { min-height: 100vh; background: #fcfaf5; color: #23262b; font-family: "Plus Jakarta Sans", Arial, sans-serif; }
+      [data-app-fallback] * { box-sizing: border-box; }
+      [data-app-fallback] a { text-decoration: none; }
+      .ow-fallback-wrap { max-width: 1220px; margin: 0 auto; padding: 0 24px; }
+      .ow-fallback-header { background: #15243d; color: #fcfaf5; border-bottom: 1px solid rgba(216,190,138,.35); }
+      .ow-fallback-top { min-height: 34px; display: flex; align-items: center; justify-content: space-between; gap: 16px; color: #d8d3c6; font-size: 11px; }
+      .ow-fallback-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; }
+      .ow-fallback-nav a { color: #f4f0e7; font-size: 12px; }
+      .ow-fallback-brand { display: flex; align-items: center; gap: 12px; padding: 16px 0; }
+      .ow-fallback-mark { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid #c2a05a; border-radius: 8px; color: #d8be8a; font-family: Georgia,serif; font-size: 23px; }
+      .ow-fallback-brand strong { display: block; font-size: 17px; letter-spacing: .06em; }
+      .ow-fallback-brand small { display: block; margin-top: 3px; color: #d8be8a; font-size: 9px; letter-spacing: .22em; text-transform: uppercase; }
+      .ow-fallback-hero { position: relative; overflow: hidden; color: #fcfaf5; background: linear-gradient(105deg,rgba(14,26,46,.97),rgba(21,36,61,.9) 60%,rgba(21,36,61,.65)),url('/images/library-hero.jpg') center 43%/cover; }
+      .ow-fallback-hero-inner { display: grid; grid-template-columns: minmax(0,1.55fr) minmax(230px,.75fr); gap: 54px; align-items: center; min-height: 470px; padding-top: 64px; padding-bottom: 64px; }
+      .ow-fallback-eyebrow { color: #d8be8a; font-size: 10px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+      .ow-fallback-hero h1 { max-width: 760px; margin: 18px 0 20px; font-family: Newsreader,Georgia,serif; font-size: clamp(42px,6vw,72px); font-weight: 500; line-height: 1.04; letter-spacing: -.025em; }
+      .ow-fallback-hero p { max-width: 650px; margin: 0; color: rgba(252,250,245,.78); font-size: 16px; line-height: 1.8; }
+      .ow-fallback-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+      .ow-fallback-button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 20px; border: 1px solid rgba(252,250,245,.3); border-radius: 3px; color: #fcfaf5; font-size: 13px; font-weight: 700; }
+      .ow-fallback-button.primary { border-color: #c2a05a; background: #c2a05a; color: #15243d; }
+      .ow-fallback-catalogue { padding: 24px; border: 1px solid rgba(252,250,245,.25); background: rgba(14,26,46,.65); }
+      .ow-fallback-catalogue small { color: #d8be8a; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
+      .ow-fallback-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 16px; margin-top: 22px; }
+      .ow-fallback-stats strong { display: block; font-family: Newsreader,Georgia,serif; font-size: 32px; font-weight: 500; }
+      .ow-fallback-stats span { color: rgba(252,250,245,.65); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+      .ow-fallback-section { padding-top: 64px; padding-bottom: 68px; }
+      .ow-fallback-section h2 { margin: 12px 0 12px; font-family: Newsreader,Georgia,serif; font-size: clamp(30px,4vw,43px); font-weight: 500; line-height: 1.14; }
+      .ow-fallback-intro { max-width: 720px; color: #5c574c; font-size: 15px; line-height: 1.8; }
+      .ow-fallback-cards { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; margin-top: 32px; }
+      .ow-fallback-card { display: block; min-height: 176px; padding: 22px; border: 1px solid #e2daca; border-top: 3px solid #2f5d46; border-radius: 4px; background: #fffdfa; color: #23262b; transition: transform .18s ease,box-shadow .18s ease; }
+      .ow-fallback-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(21,36,61,.08); }
+      .ow-fallback-card strong { display: block; margin-bottom: 10px; color: #15243d; font-family: Newsreader,Georgia,serif; font-size: 21px; font-weight: 600; }
+      .ow-fallback-card span { color: #5c574c; font-size: 13px; line-height: 1.65; }
+      .ow-fallback-footer { padding: 24px 0; border-top: 1px solid #e2daca; color: #6f6a5c; font-size: 12px; }
+      @media(max-width:850px) { .ow-fallback-hero-inner { grid-template-columns: 1fr; gap: 32px; min-height: 0; } .ow-fallback-catalogue { max-width: 440px; } .ow-fallback-cards { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+      @media(max-width:560px) { .ow-fallback-wrap { padding-left: 18px; padding-right: 18px; } .ow-fallback-top { padding: 8px 0; align-items: flex-start; } .ow-fallback-nav { gap: 10px 14px; } .ow-fallback-nav a:nth-child(n+3) { display: none; } .ow-fallback-hero-inner { padding-top: 48px; padding-bottom: 48px; } .ow-fallback-hero h1 { font-size: 43px; } .ow-fallback-cards { grid-template-columns: 1fr; } .ow-fallback-section { padding-top: 48px; padding-bottom: 52px; } }
+      @media(prefers-reduced-motion:reduce) { .ow-fallback-card { transition: none; } .ow-fallback-card:hover { transform: none; } }
+    </style>
+    <div id="root">
+      <div data-app-fallback>
+        <header class="ow-fallback-header">
+          <div class="ow-fallback-wrap">
+            <div class="ow-fallback-top"><span>The Library is open. Free investor education for South Africa.</span><nav class="ow-fallback-nav" aria-label="Quick links"><a href="/about/">About</a><a href="/help/">Help</a><a href="/contact/">Contact</a><a href="/downloads/">Downloads</a></nav></div>
+            <div class="ow-fallback-brand"><span class="ow-fallback-mark" aria-hidden="true">O</span><span><strong>OWNWISE</strong><small>Academy</small></span></div>
+          </div>
+        </header>
+        <main>
+          <section class="ow-fallback-hero">
+            <div class="ow-fallback-wrap ow-fallback-hero-inner">
+              <div>
+                <div class="ow-fallback-eyebrow">South African Library of Investor Education</div>
+                <h1>Learn money and investing from the ground up.</h1>
+                <p>A structured, free learning collection for people who want to understand how money, companies and markets work. Start with the basics and build towards reading financial statements, assessing risk and understanding investment decisions.</p>
+                <div class="ow-fallback-actions"><a class="ow-fallback-button primary" href="/library/">Explore the library</a><a class="ow-fallback-button" href="/orientation/">Start learning</a><a class="ow-fallback-button" href="/reference/glossary/">Investment glossary</a></div>
+              </div>
+              <aside class="ow-fallback-catalogue" aria-label="The OwnWise collection"><small>The collection at a glance</small><div class="ow-fallback-stats"><div><strong>7</strong><span>Wings of study</span></div><div><strong>5</strong><span>Learning levels</span></div><div><strong>Free</strong><span>No account required</span></div><div><strong>SA</strong><span>Local context</span></div></div></aside>
+            </div>
+          </section>
+          <section class="ow-fallback-wrap ow-fallback-section">
+            <div class="ow-fallback-eyebrow">The reading sequence</div>
+            <h2>A library for people who intend to understand.</h2>
+            <p class="ow-fallback-intro">Explore a guided collection of lessons, practical exercises and reference material. OwnWise is designed for independent learning, without stock hype or promises of returns.</p>
+            <div class="ow-fallback-cards">
+              <a class="ow-fallback-card" href="/library/foundations/"><strong>Money and investing foundations</strong><span>Understand money, inflation, companies, shares and the structure of financial markets.</span></a>
+              <a class="ow-fallback-card" href="/library/fundamental-analysis/"><strong>Company and financial analysis</strong><span>Learn to read financial statements, understand ratios and examine valuation.</span></a>
+              <a class="ow-fallback-card" href="/reference/calculators/"><strong>Calculators and reference</strong><span>Work through practical calculations and look up essential investment terminology.</span></a>
+              <a class="ow-fallback-card" href="/practice/portfolio-lab/"><strong>Practice rooms</strong><span>Explore portfolio construction, company research and investment risk.</span></a>
+            </div>
+          </section>
+        </main>
+        <footer class="ow-fallback-footer"><div class="ow-fallback-wrap">OwnWise Academy · South Africa · General education only. Not personalised financial or investment advice.</div></footer>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -40,6 +40,26 @@ jobs:
           test -f dist/manifest.json
           test -f dist/_headers
           test -f dist/_redirects
+      - name: Verify readable typography and production assets
+        run: |
+          if grep -R -nF '—' src public index.html README.md docs; then
+            echo "Em dashes found. Use standard hyphens instead."
+            exit 1
+          fi
+          node --input-type=module <<'NODE'
+          import { existsSync, readFileSync } from 'node:fs';
+          const html = readFileSync('dist/index.html', 'utf8');
+          const scripts = [...html.matchAll(/<script[^>]+type="module"[^>]+src="([^"]+)"/g)].map((m) => m[1]);
+          const styles = [...html.matchAll(/<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"/g)].map((m) => m[1]);
+          if (!scripts.length || !styles.length) throw new Error('Built app JavaScript or stylesheet is missing.');
+          for (const asset of [...scripts, ...styles]) {
+            const path = 'dist/' + asset.replace(/^\\//, '');
+            if (!existsSync(path)) throw new Error('Missing built asset: ' + path);
+          }
+          if (!html.includes('data-app-fallback')) throw new Error('Readable homepage fallback is missing.');
+          if (html.includes('/src/main.tsx')) throw new Error('Uncompiled development entry point found in production HTML.');
+          console.log('Verified application entry, stylesheet, and readable homepage fallback.');
+          NODE
       - name: Verify canonical domain and structured data
         run: |
           grep -q 'https://ownwise.og365capital.co.za/' dist/index.html
