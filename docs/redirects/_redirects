@@ -1,0 +1,51 @@
+# OwnWise Academy - Netlify / Cloudflare Pages redirects
+# Format: from  to  status
+# Place this file in the publish directory (public/_redirects is copied to dist).
+
+# Legacy flat application routes
+/start-here              /orientation/                          301
+/learning-paths          /study-paths/                          301
+/courses                 /library/catalogue/                    301
+/calculators             /reference/calculators/                301
+/terminal                /reference/market-terminal/            301
+/practice                /practice/paper-trading/               301
+/portfolio-lab           /practice/portfolio-lab/               301
+/company-analysis        /practice/company-analysis/            301
+/financial-statements    /practice/financial-statements/        301
+/agm-school              /practice/agm-simulation/              301
+/case-studies            /archives/case-studies/                301
+/glossary                /reference/glossary/                   301
+/legal                   /policies/                             301
+/dashboard               /account/                              301
+/wellness                /for-organisations/financial-wellness/ 301
+
+# Removed pages
+/pricing                 /about/                                301
+/plans                   /about/                                301
+/subscribe               /about/                                301
+/premium                 /about/                                301
+
+# Search-intent URLs
+/shares                  /library/instruments/                  301
+/share-trading           /library/trading-frameworks/           301
+/trading                 /library/trading-frameworks/           301
+/technical-analysis      /library/technical-analysis/           301
+/charts                  /library/technical-analysis/           301
+/fundamental-analysis    /library/fundamental-analysis/         301
+/etfs                    /library/instruments/                  301
+/dividends               /library/long-term-investing/          301
+/retirement              /library/long-term-investing/          301
+/tax                     /library/long-term-investing/          301
+/scams                   /library/behaviour-and-protection/     301
+/psychology              /library/behaviour-and-protection/     301
+/blog/*                  /library/                              301
+/articles/*              /library/                              301
+/privacy                 /privacy/                             301
+/terms                   /terms/                             301
+/cookies                 /privacy/                              301
+/accessibility-statement  /accessibility/                       301
+/dictionary              /reference/glossary/                   301
+/site-index              /site-index/                           301
+
+# Single-page application fallback (must be last)
+/*                       /index.html                            200

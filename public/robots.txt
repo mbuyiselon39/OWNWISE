@@ -1,0 +1,18 @@
+User-agent: *
+Allow: /
+Disallow: /account/
+
+# Ad crawlers explicitly permitted
+User-agent: Mediapartners-Google
+Allow: /
+
+User-agent: AdsBot-Google
+Allow: /
+
+User-agent: AdsBot-Google-Mobile
+Allow: /
+
+# Legacy flat URLs are 301-redirected to the library structure.
+# The redirect table lives in /docs/redirects/ and mirrors src/lib/routeMap.ts.
+
+Sitemap: https://ownwise.academy/sitemap.xml
