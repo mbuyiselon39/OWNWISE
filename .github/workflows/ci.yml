@@ -45,18 +45,20 @@ jobs:
           grep -q 'https://ownwise.og365capital.co.za/' dist/index.html
           grep -q 'https://ownwise.og365capital.co.za/sitemap.xml' dist/robots.txt
           grep -q '<loc>https://ownwise.og365capital.co.za/' dist/sitemap.xml
-          if grep -R -n 'ownwise\\.academy' dist; then
+          if grep -R -nF 'https://ownwise.academy' dist; then
             echo "Legacy canonical domain found in production output."
             exit 1
           fi
           node --input-type=module <<'NODE'
           import { readFileSync } from 'node:fs';
           const html = readFileSync('dist/index.html', 'utf8');
-          const jsonLd = html.match(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/);
-          if (!jsonLd) throw new Error('Homepage JSON-LD is missing.');
-          JSON.parse(jsonLd[1]);
+          const marker = '<script type="application/ld+json">';
+          const start = html.indexOf(marker);
+          const end = html.indexOf('</script>', start + marker.length);
+          if (start < 0 || end < 0) throw new Error('Homepage JSON-LD is missing.');
+          JSON.parse(html.slice(start + marker.length, end));
           const sitemap = readFileSync('dist/sitemap.xml', 'utf8');
-          const urls = [...sitemap.matchAll(/<loc>(.*?)<\\/loc>/g)].map((m) => m[1]);
+          const urls = sitemap.split('<loc>').slice(1).map((part) => part.split('</loc>')[0]);
           if (!urls.length) throw new Error('Sitemap contains no URLs.');
           if (urls.some((url) => !url.startsWith('https://ownwise.og365capital.co.za/'))) {
             throw new Error('Sitemap contains a URL outside the canonical domain.');
