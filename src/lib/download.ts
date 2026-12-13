@@ -6,7 +6,7 @@ import { CALCULATORS } from '../data/tools';
 import { LESSONS } from '../data/lessons';
 import { SEO } from './seo';
 
-const SITE = 'https://ownwise.academy';
+const SITE = 'https://ownwise.og365capital.co.za';
 
 const header = (title: string, subtitle: string, extra: string[] = []) =>
   [
