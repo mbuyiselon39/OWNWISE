@@ -1,2 +1,0 @@
-# Preserve real static assets; route application paths through the SPA entry point.
-/* /index.html 200

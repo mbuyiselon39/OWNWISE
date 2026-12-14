@@ -5,8 +5,9 @@ import { GLOSSARY_ALL, FAQS_ALL, CASE_STUDIES } from '../data/glossary';
 import { CALCULATORS } from '../data/tools';
 import { LESSONS } from '../data/lessons';
 import { SEO } from './seo';
+import { siteRoot } from './assets';
 
-const SITE = 'https://ownwise.og365capital.co.za';
+const SITE = siteRoot();
 
 const header = (title: string, subtitle: string, extra: string[] = []) =>
   [

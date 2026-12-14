@@ -3,8 +3,9 @@ import { WINGS, wingForSchool, lessonPathForSchool } from '../data/library';
 import { LESSONS } from '../data/lessons';
 import { GLOSSARY_ALL, FAQS_ALL } from '../data/glossary';
 import { ROUTE_PATHS, absoluteCanonical } from './routeMap';
+import { siteRoot } from './assets';
 
-const SITE = 'https://ownwise.og365capital.co.za';
+const SITE = siteRoot();
 const ORG_ID = `${SITE}/#organization`;
 const SITE_ID = `${SITE}/#website`;
 
@@ -581,20 +582,6 @@ export function applySeo(route: PageRoute, lesson?: Lesson) {
   };
 
   set('meta[name="description"]', 'content', description);
-  set('meta[name="robots"]', 'content',
-    ['dashboard', 'search', 'not-found'].includes(route) ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1');
-  const languageLink = document.head.querySelector('link[rel="alternate"][hreflang="en-ZA"]') as HTMLLinkElement | null;
-  const regionalLink = languageLink ?? document.createElement('link');
-  regionalLink.rel = 'alternate';
-  regionalLink.hreflang = 'en-ZA';
-  regionalLink.href = canonical;
-  if (!languageLink) document.head.appendChild(regionalLink);
-  const defaultLink = document.head.querySelector('link[rel="alternate"][hreflang="x-default"]') as HTMLLinkElement | null;
-  const fallbackLink = defaultLink ?? document.createElement('link');
-  fallbackLink.rel = 'alternate';
-  fallbackLink.hreflang = 'x-default';
-  fallbackLink.href = canonical;
-  if (!defaultLink) document.head.appendChild(fallbackLink);
   set('meta[name="keywords"]', 'content', (lesson ? lesson.objectives.join(', ') : meta.keywords.join(', ')));
   set('link[rel="canonical"]', 'href', canonical);
   set('meta[property="og:title"]', 'content', title);
@@ -602,12 +589,6 @@ export function applySeo(route: PageRoute, lesson?: Lesson) {
   set('meta[property="og:url"]', 'content', canonical);
   set('meta[property="og:type"]', 'content', meta.type ?? (lesson ? 'article' : 'website'));
   set('meta[property="og:locale"]', 'content', 'en_ZA');
-  set('meta[property="og:image"]', 'content', `${SITE}${lesson ? '/images/archive-desk-800.jpg' : '/images/library-hero-1280.jpg'}`);
-  set('meta[property="og:image:width"]', 'content', lesson ? '800' : '1280');
-  set('meta[property="og:image:height"]', 'content', lesson ? '533' : '853');
-  set('meta[property="og:image:alt"]', 'content', 'OwnWise Academy South African investor education library');
-  set('meta[name="twitter:image"]', 'content', `${SITE}${lesson ? '/images/archive-desk-800.jpg' : '/images/library-hero-1280.jpg'}`);
-  set('meta[name="twitter:image:alt"]', 'content', 'OwnWise Academy South African investor education library');
   set('meta[name="twitter:title"]', 'content', title);
   set('meta[name="twitter:description"]', 'content', description);
   set('meta[name="twitter:card"]', 'content', 'summary_large_image');
@@ -620,13 +601,6 @@ export function applySeo(route: PageRoute, lesson?: Lesson) {
     document.head.appendChild(ld);
   }
   ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': buildJsonLd(route, lesson) });
-
-  // The static head carries one graph for the homepage. Without removing it, a
-  // reader who navigates to a lesson is served two conflicting graphs: the
-  // homepage FAQ set and the lesson's LearningResource.
-  if (route !== 'home' || lesson) {
-    document.querySelectorAll('script[type="application/ld+json"]:not(#ow-jsonld)').forEach((node) => node.remove());
-  }
 }
 
 /** All lesson URLs for the sitemap and site index. */

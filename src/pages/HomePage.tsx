@@ -27,7 +27,7 @@ import {
   ChapterMark,
   WarningSeal,
 } from '../components/Ornaments';
-import { Plate, type PlateName } from '../components/Plate';
+import { asset } from '../lib/assets';
 
 interface HomePageProps {
   onNavigate: (p: PageRoute) => void;
@@ -36,14 +36,14 @@ interface HomePageProps {
   onOpenFirstShare: () => void;
 }
 
-const WING_IMAGES: PlateName[] = [
-  'reading-room',
-  'archive-desk',
-  'engraving',
-  'library-hero',
-  'archive-desk',
-  'reading-room',
-  'engraving',
+const WING_IMAGES = [
+  asset('/images/reading-room.jpg'),
+  asset('/images/archive-desk.jpg'),
+  asset('/images/engraving.jpg'),
+  asset('/images/library-hero.jpg'),
+  asset('/images/archive-desk.jpg'),
+  asset('/images/reading-room.jpg'),
+  asset('/images/engraving.jpg'),
 ];
 
 const SectionHead: React.FC<{
@@ -112,13 +112,11 @@ export const HomePage: React.FC<HomePageProps> = ({
         className="on-dark relative isolate overflow-hidden bg-oxford text-paper min-h-[86vh] flex flex-col justify-between"
       >
         <div className="absolute inset-0 -z-10">
-          <Plate
-            name="library-hero"
+          <img
+            src={asset('/images/library-hero.jpg')}
             alt="A grand academic library at dusk, with tall oak shelves and warm brass reading lamps"
-            sizes="100vw"
-            loading="eager"
-            fetchPriority="high"
             className="h-full w-full object-cover ow-kenburns"
+            fetchPriority="high"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-oxford-deep via-oxford/92 to-oxford/45" />
           <div className="absolute inset-0 bg-gradient-to-t from-oxford-deep via-transparent to-oxford-deep/70" />
@@ -187,7 +185,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <span className="h-3 w-px bg-paper/20" aria-hidden="true" />
               <span>Free to read</span>
               <span className="h-3 w-px bg-paper/20" aria-hidden="true" />
-              <span>Revised December 2026</span>
+              <span>Revised October 2026</span>
             </div>
           </div>
 
@@ -327,7 +325,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               </dl>
               <RuleOrnament className="mt-6" />
               <p className="mt-4 text-[11px] leading-relaxed text-muted">
-                Revised 4 December 2026 · Next scheduled review April 2027 · Jurisdiction: South Africa.
+                Revised 4 October 2026 · Next scheduled review April 2027 · Jurisdiction: South Africa.
               </p>
             </Reveal>
           </div>
@@ -384,10 +382,10 @@ export const HomePage: React.FC<HomePageProps> = ({
                   {/* hover / focus preview, desktop only */}
                   <span className="ow-preview absolute right-[16%] top-1/2 z-20 hidden h-[128px] w-[196px] -translate-y-1/2 lg:block">
                     <span className="ow-frame relative block h-full w-full overflow-hidden border border-rule-strong bg-paper shadow-[0_18px_38px_-20px_rgba(21,36,61,0.45)]">
-                      <Plate
-                        name={WING_IMAGES[i % WING_IMAGES.length]}
+                      <img
+                        src={WING_IMAGES[i % WING_IMAGES.length]}
                         alt=""
-                        sizes="196px"
+                        loading="lazy"
                         className="h-full w-full object-cover"
                       />
                       <span className="absolute inset-x-0 bottom-0 bg-oxford/85 px-2.5 py-1.5 font-mono-num text-[8.5px] uppercase tracking-[0.16em] text-paper/85">
@@ -470,10 +468,10 @@ export const HomePage: React.FC<HomePageProps> = ({
             <Reveal from="right" delay={120}>
               <figure className="relative">
                 <div className="ow-frame relative overflow-hidden border border-paper/20 bg-oxford-deep">
-                  <Plate
-                    name="archive-desk"
+                  <img
+                    src={asset('/images/archive-desk.jpg')}
                     alt="An archivist's desk with an open ledger, a brass pen and cloth-bound financial volumes"
-                    sizes="(min-width: 640px) 520px, 100vw"
+                    loading="lazy"
                     className="h-[320px] w-full object-cover sm:h-[420px]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-oxford-deep/70 via-transparent to-transparent" />
@@ -516,7 +514,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               {
                 n: '01',
                 title: 'The Reference Desk',
-                body: `Definitions, formulas and ${CALCULATORS.length} calculators. Each tool states its assumptions and shows its arithmetic step by step.`,
+                body: 'Definitions, formulas and nineteen calculators. Each tool states its assumptions and shows its arithmetic step by step.',
                 route: 'reference' as PageRoute,
                 graphic: <EngravedChart className="h-full w-full" />,
                 caption: 'Compound growth, illustrated',
@@ -711,10 +709,10 @@ export const HomePage: React.FC<HomePageProps> = ({
             <Reveal from="left">
               <figure className="relative">
                 <div className="ow-frame relative overflow-hidden border border-rule bg-subtle">
-                  <Plate
-                    name="reading-room"
+                  <img
+                    src={asset('/images/reading-room.jpg')}
                     alt="A private reading room in an old university library with a leather armchair and arched window"
-                    sizes="(min-width: 1024px) 460px, 100vw"
+                    loading="lazy"
                     className="h-[300px] w-full object-cover sm:h-[400px]"
                   />
                 </div>

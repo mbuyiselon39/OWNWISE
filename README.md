@@ -1,65 +1,136 @@
 # OwnWise Academy
 
-OwnWise Academy is a free South African investor-education library. It explains money, companies, shares, investment instruments, financial statements, markets, portfolio construction, trading risk and investor protection.
+A South African library of investor education. Seven wings of study, a reference
+desk, practice rooms, archives and downloadable study materials.
 
-**Live website:** https://ownwise.og365capital.co.za/  
-**Primary language:** English (South Africa), `en-ZA`  
-**Hosting:** Cloudflare Pages  
-**Repository:** https://github.com/mbuyiselon39/OWNWISE
+**Understand Money. Understand Investing. Build Wisely.**
 
-## Project principles
+---
 
-- Free access to the educational library and learning tools.
-- South African examples, terminology and currency where relevant.
-- Clear explanations of assumptions, risk, limitations and review dates.
-- No guaranteed returns, hype, or personalised financial, investment, legal or tax advice.
-- Preserve the existing learning paths, lessons, glossary, calculators, practice rooms and downloadable resources when making changes.
+## Live deployment
 
-## Development
+| Target | URL | Status |
+|---|---|---|
+| GitHub Pages | `https://mbuyiselon39.github.io/OWNWISE/` | Ready to deploy |
+| Repository | `https://github.com/mbuyiselon39/OWNWISE` | Target remote |
+| Intended custom domain | `https://ownwise.academy/` | Optional, see `DEPLOY.md` |
 
-```bash
-npm ci
-npm run dev        # local site on http://localhost:5173
-npm run build      # production build in dist/
-npm run preview    # serve the production build
-npm run verify     # static checks: routes, lessons, images, calculators, discovery
-npm run smoke      # render every route and exercise every calculator, no browser needed
-npm run check      # verify + smoke
-npm run dom        # run the built bundle in a DOM and drive its controls
-npm run images     # regenerate the responsive image variants (needs ImageMagick)
+The site is a static build. There is no server, no database and no runtime
+dependency. Everything is generated at build time into `dist/`.
+
+---
+
+## What is in this repository
+
+```text
+index.html                  Document shell, SEO tags, JSON-LD, crawlable index
+src/
+  App.tsx                   Router, page transitions, layout
+  types.ts                  Shared types and route union
+  lib/
+    routeMap.ts             Canonical paths, legacy aliases, 301 redirect table
+    seo.ts                  Per-page metadata, keywords and structured data
+    assets.ts               Subpath-safe asset and canonical helpers
+    download.ts             Lesson and pack serialisers, share and print
+  data/
+    curriculum.ts           17 courses, modules, topic lists, five levels
+    lessons.ts              Core written lessons
+    lessonsExtra.ts         Additional written lessons
+    lessonsMarket.ts        JSE, Strate, CSDP, money market, CFD, wrappers
+    glossary.ts             107 dictionary entries and 69 FAQs
+    tools.ts                Calculators, terminal instruments, research template
+    library.ts              Seven wings, shelves, school-to-wing mapping
+  components/               Header, footer, modals, ornaments, motion, downloads
+  pages/                    Every route
+public/
+  images/                   Four commissioned photographic plates
+  robots.txt  sitemap.xml  ads.txt  .nojekyll
+docs/
+  INFORMATION-ARCHITECTURE.md
+  PALETTE.md
+  VISUAL-SYSTEM.md
+  CONTENT-AUDIT.md
+  DEPLOY.md
+.github/workflows/deploy.yml
+scripts/deploy.sh
 ```
 
-The production build is generated in `dist/`. GitHub Actions runs the locked dependency install, the production build, the static checks, the runtime smoke test and a transfer-budget check on pushes and pull requests targeting `main`. Cloudflare Pages is connected to the repository for production deployment.
+## Requirements
 
-### Reading surface
+- Node.js 20 or newer
+- npm 10 or newer
 
-The site has a paper surface and a night surface. The header carries the control; the choice is stored locally under `ow-theme` and is applied before first paint. Until a reader chooses, the operating-system preference is used.
+## Local development
 
-### Images
+```bash
+npm install
+npm run dev
+```
 
-Four commissioned plates are served as responsive WebP and JPEG variants listed in `src/components/Plate.tsx`. If a plate is ever changed, run `npm run images` to regenerate the variants; CI fails if the manifest and the files disagree.
+The development server prints a local address, usually `http://localhost:5173/`.
+Navigation is hash based, so every route works without server rewrites.
 
-## Verification
+## Production build
 
-| Gate | Command | Covers |
-|---|---|---|
-| Static | `npm run verify` | 39 routes, the sitemap, 30 lesson URLs, glossary de-duplication, calculator coverage, responsive plate variants, the reading-surface wiring, and the AdSense, robots, sitemap and AI-discovery files |
-| Runtime | `npm run smoke` | Every canonical route and every written lesson renders; all 20 calculators answer with defaults and survive seven edge cases |
-| Built bundle | `npm run build && npm run dom` | The real production bundle renders in a DOM with no console output, the reading surface toggles and persists, the search dialog traps and returns focus, and back-to-top appears after scrolling |
-| Transfer budget | CI | Built JavaScript and CSS stay inside the written budget |
+```bash
+npx tsc --noEmit
+npm run build
+```
 
-Both gates run without a browser or network access, so they work in CI, in a restricted sandbox and locally.
+Output is written to `dist/`. The bundle is a single HTML file with the CSS and
+JavaScript inlined, plus the image assets and SEO files. Serve `dist/` with any
+static host.
 
-## Search and AI discovery
+Preview the production build locally:
 
-- Canonical origin: `https://ownwise.og365capital.co.za`
-- Sitemap: https://ownwise.og365capital.co.za/sitemap.xml
-- Crawler rules: https://ownwise.og365capital.co.za/robots.txt
-- AI discovery guide: https://ownwise.og365capital.co.za/llms.txt
-- AdSense publisher file: https://ownwise.og365capital.co.za/ads.txt
+```bash
+npm run preview
+```
 
-The application currently uses a Vite/React client-rendered build with route-aware metadata and Cloudflare Pages SPA routing. Do not describe it as server-side rendered until a tested SSR/SSG implementation is introduced.
+## Deploying
 
-## Financial and editorial boundaries
+The fastest route is GitHub Actions. Full instructions, including the manual
+fallback and a custom domain setup, are in [`DEPLOY.md`](./DEPLOY.md). The short
+version:
 
-OwnWise Academy provides general educational information only. It is not a financial services provider and does not provide personalised financial, investment, legal or tax advice. Readers should verify current rules and material decisions with the relevant official sources and appropriately qualified professionals.
+```bash
+GITHUB_TOKEN=your_token_here bash scripts/deploy.sh
+```
+
+Every subsequent push to `main` triggers `.github/workflows/deploy.yml`, which
+type checks, builds and publishes to GitHub Pages.
+
+## Content and editorial standard
+
+- 30 lessons are written in full across all 17 courses, each with objectives,
+  worked calculations, risks, misconceptions, a knowledge check with an
+  explanation for every option, a worksheet and a governance record.
+- 107 dictionary entries and 69 FAQ answers.
+- Tax figures are never hardcoded. Tax lessons explain structure, state the
+  jurisdiction and review date, and point to official sources.
+- All market instruments in the terminal and practice rooms are fictional and
+  labelled as fictional. No live market data is used.
+- There are no guarantees, no performance claims and no investment
+  recommendations anywhere in the collection.
+
+## Downloads and printing
+
+`/downloads/` generates six study packs in the browser: the complete curriculum,
+worksheet pack, dictionary, formula sheet, question handbook and archive
+casebook. Every lesson also offers download, plain text, print or PDF, share and
+citation. Files are produced locally. No account, email address or upload is
+involved.
+
+## Licensing
+
+Educational material may be printed, downloaded and shared for personal study,
+classroom use and non-commercial community education, provided OwnWise Academy is
+credited. Commercial reuse and content licensing require written agreement. See
+`/terms/` in the running site.
+
+## Disclaimer
+
+OwnWise Academy provides general financial education only. It is not a broker,
+investment manager or provider of personalised financial advice, and it does not
+recommend any security. Investing involves risk, including the possible loss of
+all money invested.

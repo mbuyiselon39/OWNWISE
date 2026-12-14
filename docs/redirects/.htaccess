@@ -1,0 +1,75 @@
+# ==========================================================================
+# OwnWise Academy - Apache 301 redirects
+# Place in the document root, alongside index.html.
+#
+# RedirectMatch with an anchored pattern is used instead of Redirect so that
+# a rule for /practice cannot accidentally swallow /practice/portfolio-lab.
+# ==========================================================================
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # 1. Canonical host and protocol (one host, one protocol)
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} ^www\.ownwise\.academy$ [NC]
+  RewriteRule ^ https://ownwise.academy%{REQUEST_URI} [L,R=301]
+
+  # 2. Legacy flat routes -> library structure
+  RedirectMatch 301 ^/start-here/?$             /orientation/
+  RedirectMatch 301 ^/learning-paths/?$         /study-paths/
+  RedirectMatch 301 ^/courses/?$                /library/catalogue/
+  RedirectMatch 301 ^/calculators/?$            /reference/calculators/
+  RedirectMatch 301 ^/terminal/?$               /reference/market-terminal/
+  RedirectMatch 301 ^/practice/?$               /practice/paper-trading/
+  RedirectMatch 301 ^/portfolio-lab/?$          /practice/portfolio-lab/
+  RedirectMatch 301 ^/company-analysis/?$       /practice/company-analysis/
+  RedirectMatch 301 ^/financial-statements/?$   /practice/financial-statements/
+  RedirectMatch 301 ^/agm-school/?$             /practice/agm-simulation/
+  RedirectMatch 301 ^/case-studies/?$           /archives/case-studies/
+  RedirectMatch 301 ^/glossary/?$               /reference/glossary/
+  RedirectMatch 301 ^/legal/?$                  /policies/
+  RedirectMatch 301 ^/dashboard/?$              /account/
+  RedirectMatch 301 ^/wellness/?$               /for-organisations/financial-wellness/
+
+  # 3. Removed pages -> nearest useful destination
+  # Covers: /pricing /plans /subscribe /premium
+  RedirectMatch 301 ^/(pricing|plans|subscribe|premium)/?$   /about/
+
+  # 4. Search-intent URLs -> relevant wings and shelves
+  RedirectMatch 301 ^/shares/?$                 /library/instruments/
+  RedirectMatch 301 ^/etfs/?$                   /library/instruments/
+  RedirectMatch 301 ^/share-trading/?$          /library/trading-frameworks/
+  RedirectMatch 301 ^/trading/?$                /library/trading-frameworks/
+  RedirectMatch 301 ^/technical-analysis/?$     /library/technical-analysis/
+  RedirectMatch 301 ^/charts/?$                 /library/technical-analysis/
+  RedirectMatch 301 ^/fundamental-analysis/?$   /library/fundamental-analysis/
+  RedirectMatch 301 ^/dividends/?$              /library/long-term-investing/
+  RedirectMatch 301 ^/retirement/?$             /library/long-term-investing/
+  RedirectMatch 301 ^/tax/?$                    /library/long-term-investing/
+  RedirectMatch 301 ^/scams/?$                  /library/behaviour-and-protection/
+  RedirectMatch 301 ^/psychology/?$             /library/behaviour-and-protection/
+  RedirectMatch 301 ^/privacy/?$                /privacy/
+  RedirectMatch 301 ^/terms/?$                  /terms/
+  RedirectMatch 301 ^/cookies/?$                /privacy/
+  RedirectMatch 301 ^/dictionary/?$             /reference/glossary/
+
+  RedirectMatch 301 ^/accessibility-statement/?$ /accessibility/
+
+  # 5. Old blog folders (no blog: material is taught in wings)
+  # Covers: /blog /blog/* /articles /articles/*
+  RedirectMatch 301 ^/(blog|articles)(/.*)?$    /library/
+
+  # 6. Enforce a trailing slash on extension-less paths
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_URI} !(\.[a-zA-Z0-9]{2,5}|/)$
+  RewriteRule ^(.*)$ /$1/ [R=301,L]
+
+  # 7. Remove index.html from visible URLs
+  RewriteCond %{THE_REQUEST} \s/+(.+?)index\.html[\s?] [NC]
+  RewriteRule ^ /%1 [R=301,L]
+</IfModule>
+
+# 8. Serve the application for canonical library paths
+<IfModule mod_dir.c>
+  FallbackResource /index.html
+</IfModule>

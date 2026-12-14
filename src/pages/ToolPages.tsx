@@ -34,8 +34,7 @@ const money = (n: number) => {
 /* ================================================================== */
 const GROUPS = ['Money basics', 'Investing', 'Valuation', 'Income', 'Risk', 'Retirement', 'Property', 'Tax', 'Portfolio'] as const;
 
-/** Exported so the smoke test can exercise every calculator with its defaults. */
-export const computeCalculator = (id: string, v: Record<string, number>) => {
+const compute = (id: string, v: Record<string, number>) => {
   const safe = (x: number) => (isFinite(x) && !isNaN(x) ? x : 0);
   switch (id) {
     case 'budget': {
@@ -369,83 +368,12 @@ export const computeCalculator = (id: string, v: Record<string, number>) => {
         ],
       };
     }
-    case 'savings-goal': {
-      const years = Math.max(0, v.years);
-      const months = Math.round(years * 12);
-      const inflatedGoal = v.goal * Math.pow(1 + v.inflation / 100, years);
-      const grownCurrent = v.current * Math.pow(1 + v.rate / 100, years);
-      const gap = inflatedGoal - grownCurrent;
-      if (gap <= 0) {
-        return {
-          primary: money(0),
-          status: 'ok',
-          lines: [
-            `Goal inflated to the deadline = ${money(v.goal)} x (1 + ${v.inflation / 100})^${years} = ${money(inflatedGoal)}`,
-            `Existing savings grown = ${money(v.current)} x (1 + ${v.rate / 100})^${years} = ${money(grownCurrent)}`,
-            'Your existing savings are projected to reach the inflated goal on their own, so no monthly contribution is required under these assumptions.',
-            'Do not treat this as permission to stop saving. The assumed return is not guaranteed, and a single bad year changes the answer.',
-          ],
-        };
-      }
-      const r = v.rate / 100 / 12;
-      const annuity = r === 0 ? months : (Math.pow(1 + r, months) - 1) / r;
-      const monthly = months > 0 && annuity > 0 ? gap / annuity : gap;
-      return {
-        primary: money(monthly),
-        status: 'ok',
-        lines: [
-          `Goal in future rands = ${money(v.goal)} x (1 + ${v.inflation / 100})^${years} = ${money(inflatedGoal)}`,
-          `Existing savings grown = ${money(v.current)} x (1 + ${v.rate / 100})^${years} = ${money(grownCurrent)}`,
-          `Gap to close = ${money(inflatedGoal)} - ${money(grownCurrent)} = ${money(gap)}`,
-          `Monthly contributions = ${months}`,
-          `Monthly saving = ${money(gap)} / ${annuity.toFixed(2)} = ${money(monthly)}`,
-          `Over the period you will contribute ${money(monthly * months)} out of your own pocket.`,
-          'Set the assumed return to 0% to see the version of this plan that does not depend on markets cooperating.',
-        ],
-      };
-    }
-    case 'debt-payoff': {
-      const monthlyRate = v.rate / 100 / 12;
-      const interestThisMonth = v.balance * monthlyRate;
-      if (v.payment <= interestThisMonth) {
-        return {
-          primary: 'Never at this payment',
-          status: 'bad',
-          lines: [
-            `Monthly interest at ${v.rate}% a year = ${money(v.balance)} x ${(monthlyRate * 100).toFixed(3)}% = ${money(interestThisMonth)}`,
-            `Your payment of ${money(v.payment)} does not cover the interest charged, so the balance grows every month and the debt is never cleared.`,
-            `You need a payment above ${money(interestThisMonth)} before a single rand reduces the balance.`,
-            'This is the arithmetic behind minimum payments that seem to make no difference.',
-          ],
-        };
-      }
-      const months = monthlyRate === 0 ? v.balance / v.payment : -Math.log(1 - (v.balance * monthlyRate) / v.payment) / Math.log(1 + monthlyRate);
-      const totalPaid = v.payment * months;
-      const interest = totalPaid - v.balance;
-      const yearsPart = Math.floor(months / 12);
-      const monthPart = Math.round(months % 12);
-      const duration = yearsPart > 0 ? `${yearsPart} year${yearsPart === 1 ? '' : 's'} ${monthPart} month${monthPart === 1 ? '' : 's'}` : `${Math.round(months)} months`;
-      return {
-        primary: `${months.toFixed(1)} months`,
-        status: interest > v.balance ? 'warn' : 'ok',
-        lines: [
-          `Monthly interest rate = ${v.rate}% / 12 = ${(monthlyRate * 100).toFixed(3)}%`,
-          `Monthly interest charged on the full balance = ${money(interestThisMonth)} at the start`,
-          `Months to clear = ${months.toFixed(1)}, or about ${duration}`,
-          `Total paid = ${money(v.payment)} x ${months.toFixed(1)} = ${money(totalPaid)}`,
-          `Of that, ${money(interest)} is interest and ${money(v.balance)} is the original debt.`,
-          interest > v.balance
-            ? 'You will pay more in interest than the original amount owed. Raising the payment shortens the term and cuts this figure disproportionately.'
-            : 'Compare this with a larger payment. A small increase early removes the most expensive months at the end.',
-        ],
-      };
-    }
     default:
       return { primary: 'Not available', status: 'warn', lines: [] };
   }
 };
 
-export type CalcResult = { primary: string; status: 'ok' | 'warn' | 'bad'; lines: string[]; segments?: { label: string; pct: number; colour: string }[] };
+type CalcResult = { primary: string; status: 'ok' | 'warn' | 'bad'; lines: string[]; segments?: { label: string; pct: number; colour: string }[] };
 
 export const CalculatorsPage: React.FC = () => {
   const [activeId, setActiveId] = useState('investment-growth');
@@ -461,7 +389,7 @@ export const CalculatorsPage: React.FC = () => {
     setValues({ ...values, [activeId]: { ...current, [k]: isNaN(n) ? 0 : n } });
   };
 
-  const result = useMemo(() => computeCalculator(activeId, current) as CalcResult, [activeId, current]);
+  const result = useMemo(() => compute(activeId, current) as CalcResult, [activeId, current]);
 
   const shown = group === 'All' ? CALCULATORS : CALCULATORS.filter((c) => c.group === group);
 
@@ -502,7 +430,7 @@ export const CalculatorsPage: React.FC = () => {
                   aria-pressed={activeId === c.id}
                   className={`w-full text-left px-4 py-3 rounded-xl border transition-all ${
                     activeId === c.id
-                      ? 'bg-oxford border-oxford text-paper'
+                      ? 'bg-ink border-[#23262B] text-white'
                       : 'bg-surface border-rule text-ink-soft hover:border-accent'
                   } on-dark`}
                 >
@@ -549,7 +477,7 @@ export const CalculatorsPage: React.FC = () => {
                           max={inp.max}
                           step={inp.step ?? 1}
                           onChange={(e) => setVal(inp.key, e.target.value)}
-                          className="w-full px-3.5 py-2.5 rounded-xl border border-rule focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/45 focus-visible:ring-offset-1 text-[14px] font-mono-num"
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-rule focus:border-accent focus:outline-none text-[14px] font-mono-num"
                         />
                         <p className="text-[11.5px] text-faint mt-1 leading-snug">{inp.help}</p>
                         {(current[inp.key] < inp.min || current[inp.key] > inp.max) && (
@@ -564,7 +492,7 @@ export const CalculatorsPage: React.FC = () => {
                 </div>
 
                 {/* Result */}
-                <div className="lg:col-span-7 p-6 sm:p-8 bg-subtle">
+                <div className="lg:col-span-7 p-6 sm:p-8 bg-[#FAF7EF]">
                   <h3 className="text-[11px] font-mono-num uppercase tracking-wider text-muted mb-4">
                     {spec.outputLabel}
                   </h3>
@@ -604,7 +532,7 @@ export const CalculatorsPage: React.FC = () => {
                     </div>
                   )}
 
-                  <div className="p-4 rounded-xl bg-oxford mb-5 overflow-x-auto on-dark">
+                  <div className="p-4 rounded-xl bg-ink mb-5 overflow-x-auto on-dark">
                     <p className="text-[10.5px] font-mono-num uppercase tracking-wider text-accent mb-1.5">
                       Formula
                     </p>
@@ -617,7 +545,7 @@ export const CalculatorsPage: React.FC = () => {
                   <div className="space-y-2 mb-5">
                     {result.lines.map((l, i) => (
                       <p key={i} className="text-[13.5px] text-ink-soft leading-relaxed flex items-start gap-2">
-                        <span className="font-mono-num text-[10px] mt-1.5 w-4 h-4 rounded-full bg-rule text-muted flex items-center justify-center shrink-0">
+                        <span className="font-mono-num text-[10px] mt-1.5 w-4 h-4 rounded-full bg-[#E7E0D2] text-muted flex items-center justify-center shrink-0">
                           {i + 1}
                         </span>
                         <span>{l}</span>
@@ -632,7 +560,7 @@ export const CalculatorsPage: React.FC = () => {
                     </p>
                     <ul className="space-y-1.5">
                       {spec.assumptions.map((a) => (
-                        <li key={a} className="text-[12.5px] text-slate-ink">- {a}</li>
+                        <li key={a} className="text-[12.5px] text-[#1E3A54]">- {a}</li>
                       ))}
                     </ul>
                   </div>
@@ -780,14 +708,14 @@ export const TerminalPage: React.FC<{ onNavigate: (p: PageRoute) => void }> = ({
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Ticker or name"
-                    className="pl-9 pr-3 py-2 rounded-lg bg-surface/[0.07] border border-white/15 text-[13px] text-white placeholder:text-white/65 focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/45 focus-visible:ring-offset-1 w-44"
+                    className="pl-9 pr-3 py-2 rounded-lg bg-surface/[0.07] border border-white/15 text-[13px] text-white placeholder:text-white/65 focus:border-accent focus:outline-none w-44"
                   />
                 </div>
                 <select
                   value={sectorFilter}
                   onChange={(e) => setSectorFilter(e.target.value)}
                   aria-label="Filter by sector"
-                  className="px-3 py-2 rounded-lg bg-navy border border-white/15 text-[13px] text-white focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/45 focus-visible:ring-offset-1 on-dark"
+                  className="px-3 py-2 rounded-lg bg-[#1B2C49] border border-white/15 text-[13px] text-white focus:border-accent focus:outline-none on-dark"
                 >
                   {sectors.map((s) => (
                     <option key={s} value={s}>{s === 'All' ? 'All sectors' : s}</option>
@@ -847,27 +775,27 @@ export const TerminalPage: React.FC<{ onNavigate: (p: PageRoute) => void }> = ({
                           </td>
                         )}
                         <td className="px-3 py-2.5 font-mono-num font-bold text-accent">{i.ticker}</td>
-                        <td className="px-3 py-2.5 text-ink-soft">{i.name}</td>
+                        <td className="px-3 py-2.5 text-white/85">{i.name}</td>
                         <td className="px-3 py-2.5 text-white/70 text-[12px]">{i.sector}</td>
                         <td className="px-3 py-2.5 font-mono-num text-white">{rand(i.price)}</td>
                         <td className="px-3 py-2.5 font-mono-num">
-                          <span className={`inline-flex items-center gap-1 ${up ? 'text-[#8FC2A9]' : 'text-rose-ink'}`}>
+                          <span className={`inline-flex items-center gap-1 ${up ? 'text-[#8FC2A9]' : 'text-[#D89AA5]'}`}>
                             {up ? <ArrowUpRight className="w-3 h-3" aria-hidden="true" /> : <ArrowDownRight className="w-3 h-3" aria-hidden="true" />}
                             {i.dayChangePct.toFixed(1)}%
                           </span>
                         </td>
-                        <td className="px-3 py-2.5 font-mono-num text-ink-soft">{i.marketCap > 0 ? money(i.marketCap) : 'n/a'}</td>
+                        <td className="px-3 py-2.5 font-mono-num text-white/85">{i.marketCap > 0 ? money(i.marketCap) : 'n/a'}</td>
                         <td className="px-3 py-2.5 font-mono-num text-white/70">
                           {i.sharesInIssue > 0 ? i.sharesInIssue.toLocaleString('en-ZA') : 'n/a'}
                         </td>
-                        <td className="px-3 py-2.5 font-mono-num text-ink-soft">{i.peRatio > 0 ? `${i.peRatio.toFixed(1)}x` : 'n/a'}</td>
-                        <td className="px-3 py-2.5 font-mono-num text-ink-soft">{i.dividendYieldPct > 0 ? `${i.dividendYieldPct.toFixed(1)}%` : '-'}</td>
+                        <td className="px-3 py-2.5 font-mono-num text-white/85">{i.peRatio > 0 ? `${i.peRatio.toFixed(1)}x` : 'n/a'}</td>
+                        <td className="px-3 py-2.5 font-mono-num text-white/85">{i.dividendYieldPct > 0 ? `${i.dividendYieldPct.toFixed(1)}%` : '-'}</td>
                         <td className="px-3 py-2.5 font-mono-num text-white/70">{(i.volume / 1000).toFixed(0)}k</td>
                         <td className="px-3 py-2.5">
                           <span className={`text-[10.5px] font-mono-num px-2 py-0.5 rounded ${
                             i.liquidityBand === 'High' ? 'bg-[#8FC2A9]/15 text-[#8FC2A9]'
                               : i.liquidityBand === 'Medium' ? 'bg-brass/15 text-brass'
-                              : 'bg-[#D89AA5]/15 text-rose-ink'
+                              : 'bg-[#D89AA5]/15 text-[#D89AA5]'
                           }`}>
                             {i.liquidityBand}
                           </span>
@@ -895,7 +823,7 @@ export const TerminalPage: React.FC<{ onNavigate: (p: PageRoute) => void }> = ({
           {tab !== 'notes' && selected && (() => {
             const inst = TERMINAL_INSTRUMENTS.find((i) => i.ticker === selected)!;
             return (
-              <div className="mt-5 p-5 sm:p-6 rounded-xl bg-navy border border-white/10 grid grid-cols-1 lg:grid-cols-12 gap-6 on-dark">
+              <div className="mt-5 p-5 sm:p-6 rounded-xl bg-[#1B2C49] border border-white/10 grid grid-cols-1 lg:grid-cols-12 gap-6 on-dark">
                 <div className="lg:col-span-7">
                   <div className="flex flex-wrap items-center gap-3 mb-3">
                     <span className="text-xl font-bold font-mono-num text-accent">{inst.ticker}</span>
@@ -903,7 +831,7 @@ export const TerminalPage: React.FC<{ onNavigate: (p: PageRoute) => void }> = ({
                   </div>
                   <div className="flex items-baseline gap-4 mb-4">
                     <span className="text-3xl font-bold font-mono-num text-white">R{rand(inst.price)}</span>
-                    <span className={`font-mono-num text-sm ${inst.dayChangePct >= 0 ? 'text-[#8FC2A9]' : 'text-rose-ink'}`}>
+                    <span className={`font-mono-num text-sm ${inst.dayChangePct >= 0 ? 'text-[#8FC2A9]' : 'text-[#D89AA5]'}`}>
                       {inst.dayChangePct >= 0 ? '+' : ''}{inst.dayChangePct.toFixed(2)}%
                     </span>
                   </div>
@@ -911,7 +839,7 @@ export const TerminalPage: React.FC<{ onNavigate: (p: PageRoute) => void }> = ({
                     <p className="text-[10.5px] font-mono-num uppercase tracking-wider text-accent mb-1.5">
                       Teaching note
                     </p>
-                    <p className="text-[13.5px] text-ink-soft leading-relaxed">{inst.note}</p>
+                    <p className="text-[13.5px] text-white/85 leading-relaxed">{inst.note}</p>
                   </div>
                 </div>
                 <div className="lg:col-span-5">
@@ -945,7 +873,7 @@ export const TerminalPage: React.FC<{ onNavigate: (p: PageRoute) => void }> = ({
           {tab === 'news' && (
             <div className="space-y-2.5">
               {TERMINAL_NEWS.map((n) => (
-                <article key={n.id} className="p-5 rounded-xl bg-navy border border-white/10 hover:border-accent/40 transition-colors on-dark">
+                <article key={n.id} className="p-5 rounded-xl bg-[#1B2C49] border border-white/10 hover:border-accent/40 transition-colors on-dark">
                   <div className="flex flex-wrap items-center gap-2.5 mb-2">
                     <span className="font-mono-num text-[11.5px] text-white/65">{n.time}</span>
                     <span className="text-[10.5px] font-mono-num uppercase tracking-wider px-2 py-0.5 rounded-full bg-accent/15 text-accent font-bold">
@@ -979,7 +907,7 @@ export const TerminalPage: React.FC<{ onNavigate: (p: PageRoute) => void }> = ({
                   value={notes[selected ?? 'general'] ?? ''}
                   onChange={(e) => setNotes({ ...notes, [selected ?? 'general']: e.target.value })}
                   placeholder={'Write what you would check before acting on any idea. For example:\n\n- What does this company actually sell?\n- Is operating cash flow close to reported profit?\n- How much debt is there?\n- What is the market capitalisation, not just the price?\n- What would make me change my mind?'}
-                  className="w-full p-4 rounded-xl bg-navy border border-white/15 text-[13.5px] text-white placeholder:text-white/65 focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/45 focus-visible:ring-offset-1 leading-relaxed on-dark"
+                  className="w-full p-4 rounded-xl bg-[#1B2C49] border border-white/15 text-[13.5px] text-white placeholder:text-white/65 focus:border-accent focus:outline-none leading-relaxed on-dark"
                 />
                 <p className="mt-3 text-[11.5px] text-white/65 leading-relaxed">
                   Notes are stored only in this browser session for learning purposes. We do not collect,
@@ -1207,7 +1135,7 @@ export const PracticePage: React.FC = () => {
                     id="ow-ticker"
                     value={tradeTicker}
                     onChange={(e) => setTradeTicker(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-rule focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/45 focus-visible:ring-offset-1 text-[13.5px]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-rule focus:border-accent focus:outline-none text-[13.5px]"
                   >
                     {TERMINAL_INSTRUMENTS.filter((i) => i.sector !== 'Bonds').map((i) => (
                       <option key={i.ticker} value={i.ticker}>{i.ticker} - {money(i.price)}</option>
@@ -1222,7 +1150,7 @@ export const PracticePage: React.FC = () => {
                     min={1}
                     value={tradeQty}
                     onChange={(e) => setTradeQty(parseInt(e.target.value) || 0)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-rule focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/45 focus-visible:ring-offset-1 text-[13.5px] font-mono-num"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-rule focus:border-accent focus:outline-none text-[13.5px] font-mono-num"
                   />
                 </div>
                 <div>
@@ -1243,7 +1171,7 @@ export const PracticePage: React.FC = () => {
                   value={rationale}
                   onChange={(e) => setRationale(e.target.value)}
                   placeholder="For example: revenue grew but I want to check whether operating cash flow kept pace."
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-rule focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/45 focus-visible:ring-offset-1 text-[13.5px]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-rule focus:border-accent focus:outline-none text-[13.5px]"
                 />
               </div>
 
@@ -1256,7 +1184,7 @@ export const PracticePage: React.FC = () => {
                 </button>
                 <button
                   onClick={() => { setHoldings(START_HOLDINGS); setHistory([]); }}
-                  className="px-5 py-2.5 rounded-full border border-rule hover:border-ink text-ink text-[13px] font-semibold transition-colors"
+                  className="px-5 py-2.5 rounded-full border border-rule hover:border-[#23262B] text-ink text-[13px] font-semibold transition-colors"
                 >
                   Reset portfolio
                 </button>
@@ -1327,7 +1255,7 @@ export const PracticePage: React.FC = () => {
                     <span className="text-ink-soft">Largest single holding</span>
                     <span className="font-mono-num font-bold text-ink">{largestHoldingPct.toFixed(0)}%</span>
                   </div>
-                  <div className="h-2 rounded-full bg-rule overflow-hidden">
+                  <div className="h-2 rounded-full bg-[#E7E0D2] overflow-hidden">
                     <div className="h-full rounded-full" style={{ width: `${Math.min(largestHoldingPct, 100)}%`, backgroundColor: largestHoldingPct > 40 ? '#6E2B38' : largestHoldingPct > 20 ? '#C2A05A' : '#2E6B4F' }} />
                   </div>
                   <p className="text-[11px] text-faint mt-1">
@@ -1336,13 +1264,13 @@ export const PracticePage: React.FC = () => {
                   </p>
                 </div>
                 <div className="p-3.5 rounded-xl bg-brass-tint">
-                  <p className="text-[11.5px] text-brass-ink leading-relaxed">
+                  <p className="text-[11.5px] text-[#4A3A18] leading-relaxed">
                     <strong>Number of holdings:</strong> {holdings.length}. Diversification reduces
                     concentration risk. It does not eliminate investment risk.
                   </p>
                 </div>
                 <div className="p-3.5 rounded-xl bg-slate-tint">
-                  <p className="text-[11.5px] text-slate-ink leading-relaxed">
+                  <p className="text-[11.5px] text-[#1E3A54] leading-relaxed">
                     <strong>Fees paid so far:</strong> {money(feesPaid)} across {history.length} trades.
                     At {money(TRADE_FEE)} per trade, frequent trading becomes expensive quickly.
                   </p>
@@ -1350,11 +1278,11 @@ export const PracticePage: React.FC = () => {
               </div>
             </div>
 
-            <div className="p-5 rounded-2xl bg-rose border-l-4 border-rose-ink">
+            <div className="p-5 rounded-2xl bg-rose border-l-4 border-[#6E2B38]">
               <p className="text-[11px] font-bold text-burgundy uppercase tracking-wide mb-2">
                 Important
               </p>
-              <p className="text-[12.5px] text-rose-ink leading-relaxed">
+              <p className="text-[12.5px] text-[#4A1B25] leading-relaxed">
                 All money in this simulator is virtual and all prices are fictional. Simulated performance
                 is not evidence that you will achieve any particular outcome with real money. This tool
                 exists so you can learn before putting your savings at risk.

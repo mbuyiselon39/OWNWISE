@@ -1,6 +1,5 @@
 import { GlossaryEntry, CaseStudy, FaqItem } from '../types';
 import { EXTRA_GLOSSARY, EXTRA_FAQS } from './glossaryExtra';
-import { uniqueGlossary, uniqueFaqs } from './glossaryPrelude';
 
 const entry = (e: Omit<GlossaryEntry, 'letter'>): GlossaryEntry => ({
   ...e,
@@ -412,7 +411,7 @@ export const GLOSSARY: GlossaryEntry[] = [
   }),
 ];
 
-export const GLOSSARY_ALL: GlossaryEntry[] = uniqueGlossary([...GLOSSARY, ...EXTRA_GLOSSARY]).sort((a, b) =>
+export const GLOSSARY_ALL: GlossaryEntry[] = [...GLOSSARY, ...EXTRA_GLOSSARY].sort((a, b) =>
   a.term.toLowerCase().localeCompare(b.term.toLowerCase())
 );
 
@@ -686,4 +685,4 @@ export const BEHAVIOUR_SCENARIOS = [
   },
 ];
 
-export const FAQS_ALL: FaqItem[] = uniqueFaqs([...FAQS, ...EXTRA_FAQS]);
+export const FAQS_ALL: FaqItem[] = [...FAQS, ...EXTRA_FAQS];

@@ -69,7 +69,7 @@ export const CompanyAnalysisPage: React.FC<{ onNavigate: (p: PageRoute) => void 
                     value={values[row.field] ?? ''}
                     onChange={(e) => setValues({ ...values, [row.field]: e.target.value })}
                     placeholder="Write your answer here. It is fine to write 'I do not know yet' - that is often the most honest and most useful entry."
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-rule focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/45 focus-visible:ring-offset-1 text-[13.5px]"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-rule focus:border-accent focus:outline-none text-[13.5px]"
                   />
                 </div>
               );
@@ -107,20 +107,20 @@ export const CompanyAnalysisPage: React.FC<{ onNavigate: (p: PageRoute) => void 
               <div className="space-y-3">
                 <div className="p-4 rounded-xl bg-sage">
                   <p className="text-[14px] font-bold text-sage-ink">1. Is this a good company?</p>
-                  <p className="text-[12.5px] text-sage-ink mt-1.5 leading-relaxed">
+                  <p className="text-[12.5px] text-[#123f2e] mt-1.5 leading-relaxed">
                     About the business: what it sells, whether it earns returns above its costs, whether
                     cash flows match profit, how much debt it carries.
                   </p>
                 </div>
                 <div className="p-4 rounded-xl bg-brass-tint">
                   <p className="text-[14px] font-bold text-brass-ink">2. Am I paying a sensible price?</p>
-                  <p className="text-[12.5px] text-brass-ink mt-1.5 leading-relaxed">
+                  <p className="text-[12.5px] text-[#4A3A18] mt-1.5 leading-relaxed">
                     About the price: P/E, price to book, EV/EBITDA, free cash flow yield, compared with
                     similar businesses and with its own history.
                   </p>
                 </div>
                 <div className="p-4 rounded-xl bg-slate-tint">
-                  <p className="text-[12.5px] text-slate-ink leading-relaxed">
+                  <p className="text-[12.5px] text-[#1E3A54] leading-relaxed">
                     <strong>These are different questions.</strong> A good company can be an unattractive
                     investment at an excessive price, and a mediocre business can be attractive at a low
                     enough price. Confusing the two is one of the most expensive errors in investing.
@@ -137,7 +137,7 @@ export const CompanyAnalysisPage: React.FC<{ onNavigate: (p: PageRoute) => void 
                 {Object.values(values).filter((v) => v.trim().length > 0).length}
                 <span className="text-lg text-faint">/{COMPANY_ANALYSIS_TEMPLATE.length}</span>
               </p>
-              <div className="mt-3 h-2 rounded-full bg-rule overflow-hidden">
+              <div className="mt-3 h-2 rounded-full bg-[#E7E0D2] overflow-hidden">
                 <div
                   className="h-full bg-accent transition-all"
                   style={{ width: `${(Object.values(values).filter((v) => v.trim().length > 0).length / COMPANY_ANALYSIS_TEMPLATE.length) * 100}%` }}
@@ -252,7 +252,7 @@ export const FinancialStatementsPage: React.FC<{ onNavigate: (p: PageRoute) => v
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 space-y-6">
           {/* Fictional warning */}
           <div className="p-4 rounded-xl bg-brass-tint border-l-4 border-brass">
-            <p className="text-[12.5px] text-brass-ink leading-relaxed">
+            <p className="text-[12.5px] text-[#4A3A18] leading-relaxed">
               <strong>Fictional company.</strong> {FICTIONAL_COMPANY.note}
             </p>
           </div>
@@ -302,7 +302,7 @@ export const FinancialStatementsPage: React.FC<{ onNavigate: (p: PageRoute) => v
                     const vals = statement === 'balance' ? [row.year3] : [row.year1, row.year2, row.year3];
                     const negative = vals.some((v: number) => v < 0);
                     return (
-                      <tr key={row.line} className={row.bold ? 'bg-subtle font-bold' : 'hover:bg-subtle'}>
+                      <tr key={row.line} className={row.bold ? 'bg-[#FAF7EF] font-bold' : 'hover:bg-[#FAF7EF]'}>
                         <th scope="row" className="text-left py-3 px-5 font-medium text-ink">
                           {row.line}
                           {level === 'advanced' && explanations[row.line] && (
@@ -330,7 +330,7 @@ export const FinancialStatementsPage: React.FC<{ onNavigate: (p: PageRoute) => v
 
             {level === 'beginner' && (
               <div className="p-5 bg-slate-tint border-t border-rule">
-                <p className="text-[12.5px] text-slate-ink leading-relaxed flex items-start gap-2.5">
+                <p className="text-[12.5px] text-[#1E3A54] leading-relaxed flex items-start gap-2.5">
                   <Info className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
                   <span>
                     Switch to the <strong>advanced view</strong> to see a plain-English explanation beside
@@ -349,9 +349,9 @@ export const FinancialStatementsPage: React.FC<{ onNavigate: (p: PageRoute) => v
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {FICTIONAL_COMPANY.redFlags.map((f) => (
-                <div key={f} className="flex items-start gap-2.5 p-4 rounded-xl bg-rose border border-rose-ink/15">
+                <div key={f} className="flex items-start gap-2.5 p-4 rounded-xl bg-rose border border-[#6E2B38]/15">
                   <AlertTriangle className="w-4 h-4 text-burgundy shrink-0 mt-0.5" aria-hidden="true" />
-                  <span className="text-[13px] text-rose-ink leading-relaxed">{f}</span>
+                  <span className="text-[13px] text-[#4A1B25] leading-relaxed">{f}</span>
                 </div>
               ))}
             </div>
@@ -375,7 +375,7 @@ export const FinancialStatementsPage: React.FC<{ onNavigate: (p: PageRoute) => v
                     value={answers[q] ?? ''}
                     onChange={(e) => setAnswers({ ...answers, [q]: e.target.value })}
                     placeholder="Your answer"
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-rule focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/45 focus-visible:ring-offset-1 text-[13.5px]"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-rule focus:border-accent focus:outline-none text-[13.5px]"
                   />
                 </div>
               ))}
@@ -383,7 +383,7 @@ export const FinancialStatementsPage: React.FC<{ onNavigate: (p: PageRoute) => v
 
             <button
               onClick={() => setShowAnswers(!showAnswers)}
-              className="mt-5 px-5 py-2.5 rounded-full bg-oxford hover:bg-accent text-white text-[13px] font-semibold transition-colors on-dark"
+              className="mt-5 px-5 py-2.5 rounded-full bg-ink hover:bg-accent text-white text-[13px] font-semibold transition-colors on-dark"
             >
               {showAnswers ? 'Hide model answers' : 'Show model answers'}
             </button>
@@ -398,9 +398,9 @@ export const FinancialStatementsPage: React.FC<{ onNavigate: (p: PageRoute) => v
                   { q: FICTIONAL_COMPANY.questions[4], a: 'Interest-bearing borrowings of R284m against total equity of R132m gives a debt-to-equity ratio of approximately 2.15 times. That is a highly leveraged position, especially with operating profit falling.' },
                   { q: FICTIONAL_COMPANY.questions[5], a: 'Reasonable questions would include: why did operating expenses grow faster than revenue in every year; what is the maturity profile of the R284m of borrowings; is the capital expenditure programme generating returns; why was a dividend paid from borrowed money; and what is the auditor assessment of going concern.' },
                 ].map((x, i) => (
-                  <div key={i} className="p-4 rounded-xl bg-sage border-l-4 border-sage-ink">
+                  <div key={i} className="p-4 rounded-xl bg-sage border-l-4 border-[#2E6B4F]">
                     <p className="text-[12px] font-bold text-sage-ink uppercase tracking-wide mb-1.5">{x.q}</p>
-                    <p className="text-[13.5px] text-sage-ink leading-relaxed">{x.a}</p>
+                    <p className="text-[13.5px] text-[#123f2e] leading-relaxed">{x.a}</p>
                   </div>
                 ))}
               </div>
@@ -489,7 +489,7 @@ export const PortfolioLabPage: React.FC<{ onNavigate: (p: PageRoute) => void }> 
                   step={1000}
                   value={total}
                   onChange={(e) => setTotal(Math.max(0, parseInt(e.target.value) || 0))}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-rule focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/45 focus-visible:ring-offset-1 font-mono-num text-[14px]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-rule focus:border-accent focus:outline-none font-mono-num text-[14px]"
                 />
               </div>
 
@@ -536,7 +536,7 @@ export const PortfolioLabPage: React.FC<{ onNavigate: (p: PageRoute) => void }> 
               </div>
 
               {sum !== 100 && (
-                <p className="mt-4 p-3 rounded-lg bg-rose text-[12.5px] text-rose-ink flex items-start gap-2">
+                <p className="mt-4 p-3 rounded-lg bg-rose text-[12.5px] text-[#4A1B25] flex items-start gap-2">
                   <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
                   Your allocations total {sum}%. Adjust them to total exactly 100% to see the full picture.
                 </p>
@@ -553,7 +553,7 @@ export const PortfolioLabPage: React.FC<{ onNavigate: (p: PageRoute) => void }> 
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder={'Write your reasoning. For example:\n\n- My goal is [what], needed by [when]\n- I could tolerate a fall of about [x]% without selling\n- I need [amount] accessible within 12 months'}
-                className="w-full px-3.5 py-2.5 rounded-lg border border-rule focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/45 focus-visible:ring-offset-1 text-[13.5px]"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-rule focus:border-accent focus:outline-none text-[13.5px]"
               />
               <p className="text-[11.5px] text-faint mt-2.5 leading-relaxed">
                 Stays in this browser session only. We never collect your notes.
@@ -591,16 +591,16 @@ export const PortfolioLabPage: React.FC<{ onNavigate: (p: PageRoute) => void }> 
                 <div className="p-4 rounded-xl bg-sage">
                   <p className="text-[11px] font-bold text-sage-ink uppercase tracking-wide">Growth assets</p>
                   <p className="text-2xl font-bold font-mono-num text-sage-ink mt-1">{growthPct}%</p>
-                  <p className="text-[11.5px] text-sage-ink mt-1">Equities and listed property. Higher expected volatility and higher long-term growth potential.</p>
+                  <p className="text-[11.5px] text-[#123f2e] mt-1">Equities and listed property. Higher expected volatility and higher long-term growth potential.</p>
                 </div>
                 <div className="p-4 rounded-xl bg-slate-tint">
                   <p className="text-[11px] font-bold text-slate-ink uppercase tracking-wide">Defensive assets</p>
                   <p className="text-2xl font-bold font-mono-num text-slate-ink mt-1">{defensivePct}%</p>
-                  <p className="text-[11.5px] text-slate-ink mt-1">Cash and bonds. Lower expected volatility, and exposed to inflation risk over long periods.</p>
+                  <p className="text-[11.5px] text-[#1E3A54] mt-1">Cash and bonds. Lower expected volatility, and exposed to inflation risk over long periods.</p>
                 </div>
               </div>
 
-              <div className="mt-4 p-4 rounded-xl bg-oxford text-white on-dark">
+              <div className="mt-4 p-4 rounded-xl bg-ink text-white on-dark">
                 <p className="text-[11px] font-mono-num uppercase tracking-wider text-accent mb-1.5">
                   Educational descriptor
                 </p>
@@ -635,7 +635,7 @@ export const PortfolioLabPage: React.FC<{ onNavigate: (p: PageRoute) => void }> 
                   </div>
                 ))}
               </div>
-              <p className="mt-5 p-4 rounded-xl bg-brass-tint text-[12.5px] text-brass-ink leading-relaxed">
+              <p className="mt-5 p-4 rounded-xl bg-brass-tint text-[12.5px] text-[#4A3A18] leading-relaxed">
                 <strong>Remember:</strong> diversification reduces certain risks. It does not eliminate
                 investment risk. A fully diversified portfolio can still fall substantially in value.
               </p>

@@ -22,10 +22,10 @@ import { PageRoute } from '../types';
 import { WINGS, Wing, Shelf, LIBRARY_ANNEXES, SHELF_COUNT } from '../data/library';
 import { SCHOOLS, LEVELS, TOTAL_LESSONS } from '../data/curriculum';
 import { CALCULATORS } from '../data/tools';
-import { CASE_STUDIES, GLOSSARY_ALL } from '../data/glossary';
+import { CASE_STUDIES } from '../data/glossary';
 import { Reveal } from '../components/motion';
 import { Crest, Grain, ArchColonnade } from '../components/Ornaments';
-import { Plate, type PlateName } from '../components/Plate';
+import { asset } from '../lib/assets';
 
 /* ------------------------------------------------------------------ */
 /* Shared masthead                                                     */
@@ -57,13 +57,13 @@ export const LibraryMasthead: React.FC<{
   intro?: string;
   meta?: string[];
   children?: React.ReactNode;
-  image?: PlateName;
+  image?: string;
 }> = ({ kicker, title, subtitle, intro, meta, children, image }) => (
   <section className="on-dark bg-oxford text-white relative overflow-hidden">
-    <div className="absolute inset-0 pointer-events-none [&_picture]:block [&_picture]:h-full [&_picture]:w-full" aria-hidden="true">
+    <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
       {image ? (
         <>
-          <Plate name={image} alt="" sizes="100vw" loading="lazy" className="h-full w-full object-cover opacity-40" />
+          <img src={image} alt="" className="h-full w-full object-cover opacity-40" />
           <div className="absolute inset-0 bg-gradient-to-r from-oxford-deep via-oxford/92 to-oxford/55" />
           <div className="absolute inset-0 bg-gradient-to-t from-oxford-deep/85 via-transparent to-oxford/60" />
         </>
@@ -109,7 +109,7 @@ const SectionRule: React.FC<{ label: string; count?: string }> = ({ label, count
 /* ------------------------------------------------------------------ */
 /* LIBRARY INDEX                                                       */
 /* ------------------------------------------------------------------ */
-export const LibraryPage: React.FC<{ onNavigate: (p: PageRoute) => void; onOpenSearch: (trigger?: HTMLElement) => void }> = ({
+export const LibraryPage: React.FC<{ onNavigate: (p: PageRoute) => void; onOpenSearch: () => void }> = ({
   onNavigate,
   onOpenSearch,
 }) => {
@@ -120,8 +120,8 @@ export const LibraryPage: React.FC<{ onNavigate: (p: PageRoute) => void; onOpenS
         title="A library for people who intend to understand."
         subtitle="Seven wings of study. Consult the reference desk. Practise in the rooms. Read the archives."
         intro="The collection is arranged so that a reader who knows nothing can begin at Wing I, Shelf 1, and finish able to read a set of financial statements and test an investment thesis. Reference material, practice rooms and archived cases are kept separate from the taught sequence, because they are used differently."
-        meta={[`${WINGS.length} wings`, `${SHELF_COUNT} shelves`, `${SCHOOLS.length} courses`, `${TOTAL_LESSONS} lessons`, 'Revised December 2026']}
-        image="library-hero"
+        meta={[`${WINGS.length} wings`, `${SHELF_COUNT} shelves`, `${SCHOOLS.length} courses`, `${TOTAL_LESSONS} lessons`, 'Revised October 2026']}
+        image={asset('/images/library-hero.jpg')}
       >
         <div className="mt-8 flex flex-wrap gap-3">
           <button
@@ -132,7 +132,7 @@ export const LibraryPage: React.FC<{ onNavigate: (p: PageRoute) => void; onOpenS
             Begin at Wing I, Shelf 1
           </button>
           <button
-            onClick={(event) => onOpenSearch(event.currentTarget)}
+            onClick={onOpenSearch}
             className="inline-flex items-center gap-2 px-5 py-3 rounded-sm border border-paper/25 text-paper text-[13px] font-semibold hover:bg-paper/10 transition-colors"
           >
             <Search className="w-4 h-4" aria-hidden="true" />
@@ -301,7 +301,7 @@ export const LibraryPage: React.FC<{ onNavigate: (p: PageRoute) => void; onOpenS
             cycle and carries a named owner, reviewer and review date. Reference material states its assumptions.
             Practice rooms use fictional prices throughout. Archives distinguish verifiable public fact from
             hypothetical illustration. Nothing in the collection recommends a security, and nothing promises a
-            return. Last revised 4 December 2026.
+            return. Last revised 4 October 2026.
           </p>
         </div>
       </section>
@@ -327,7 +327,7 @@ export const WingPage: React.FC<{ wing: Wing; onNavigate: (p: PageRoute) => void
         subtitle={wing.subtitle}
         intro={wing.intro}
         meta={[`${wing.shelves.length} shelves`, wing.shelfLabel, 'South African English', 'Illustrative data throughout']}
-        image={(['reading-room', 'archive-desk', 'engraving', 'library-hero'] as PlateName[])[index % 4]}
+        image={[asset('/images/reading-room.jpg'), asset('/images/archive-desk.jpg'), asset('/images/engraving.jpg'), asset('/images/library-hero.jpg')][index % 4]}
       >
         <div className="mt-7 flex flex-wrap gap-2">
           <button
@@ -504,8 +504,8 @@ export const ReferencePage: React.FC<{ onNavigate: (p: PageRoute) => void }> = (
         title="The Reference Desk"
         subtitle="Definitions, arithmetic and market-data study. Consulted, not read cover to cover."
         intro="Reference material answers a question quickly and shows its assumptions. Every calculator states its formula and its limits. The market terminal uses fictional instruments so that nothing here can be mistaken for live trading data."
-        meta={[`${GLOSSARY_ALL.length} dictionary terms`, `${CALCULATORS.length} calculators`, 'Market terminal', 'Revised December 2026']}
-        image="engraving"
+        meta={['Glossary', '19 calculators', 'Market terminal', 'Revised October 2026']}
+        image={asset('/images/engraving.jpg')}
       />
 
       <section className="bg-paper">
@@ -604,7 +604,7 @@ export const ArchivesPage: React.FC<{ onNavigate: (p: PageRoute) => void }> = ({
       subtitle="Recorded cases, ownership structures, corporate actions and fraud."
       intro="Archived material is kept for study after the fact. Every case states which figures are verifiable public facts and which are hypothetical illustrations. We do not publish accusations about named individuals or businesses without lawful, verified and reviewed evidence."
       meta={[`${CASE_STUDIES.length} recorded cases`, 'Facts labelled', 'No confidential information']}
-      image="archive-desk"
+      image={asset('/images/archive-desk.jpg')}
     >
       <div className="mt-8">
         <button

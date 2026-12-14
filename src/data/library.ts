@@ -692,7 +692,7 @@ export const LIBRARY_ANNEXES: {
     path: '/reference/',
     items: [
       { label: 'Glossary', route: 'glossary', path: '/reference/glossary/', note: 'Plain-English definitions with examples and formulas' },
-      { label: 'Calculators', route: 'calculators', path: '/reference/calculators/', note: 'Every tool with its formula and assumptions shown' },
+      { label: 'Calculators', route: 'calculators', path: '/reference/calculators/', note: 'Nineteen tools, each with its assumptions shown' },
       { label: 'Market terminal', route: 'terminal', path: '/reference/market-terminal/', note: 'A screener and research journal on fictional instruments' },
     ],
   },

@@ -114,7 +114,7 @@ export const StartHerePage: React.FC<{
                 <p className="text-sm text-ink-soft mt-2 leading-relaxed">{l.summary}</p>
                 <div className="mt-4 flex flex-wrap gap-1.5">
                   {l.objectives.slice(0, 3).map((o) => (
-                    <span key={o} className="text-[11px] px-2.5 py-1 rounded-full bg-subtle text-muted border border-rule">
+                    <span key={o} className="text-[11px] px-2.5 py-1 rounded-full bg-[#F2EDE1] text-muted border border-rule">
                       {o}
                     </span>
                   ))}
@@ -145,7 +145,7 @@ export const StartHerePage: React.FC<{
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             <div className="lg:col-span-7">
               <div className="rounded-2xl border border-rule overflow-hidden">
-                <div className="bg-oxford text-white px-5 py-3.5 on-dark">
+                <div className="bg-ink text-white px-5 py-3.5 on-dark">
                   <p className="text-[11px] font-mono-num uppercase tracking-wider text-accent">
                     Interactive lesson
                   </p>
@@ -175,13 +175,13 @@ export const StartHerePage: React.FC<{
                         R{(10000 * (1 - recoveryPct / 100)).toLocaleString('en-ZA', { maximumFractionDigits: 0 })}
                       </div>
                     </div>
-                    <div className="p-4 rounded-xl bg-rose border border-rose-ink/25">
+                    <div className="p-4 rounded-xl bg-rose border border-[#6E2B38]/25">
                       <div className="text-[11px] text-burgundy">Money lost</div>
                       <div className="text-xl font-bold font-mono-num text-burgundy mt-1">
                         R{(10000 * recoveryPct / 100).toLocaleString('en-ZA', { maximumFractionDigits: 0 })}
                       </div>
                     </div>
-                    <div className="p-4 rounded-xl bg-oxford on-dark">
+                    <div className="p-4 rounded-xl bg-ink on-dark">
                       <div className="text-[11px] text-white/60">Gain needed to break even</div>
                       <div className="text-xl font-bold font-mono-num text-brass mt-1">
                         {computeRecovery(recoveryPct).toFixed(1)}%
@@ -224,11 +224,11 @@ export const StartHerePage: React.FC<{
             </div>
 
             <div className="lg:col-span-5">
-              <div className="p-6 rounded-2xl bg-rose border-l-4 border-rose-ink">
-                <h3 className="text-sm font-bold text-rose-ink uppercase tracking-wide mb-3.5">
+              <div className="p-6 rounded-2xl bg-rose border-l-4 border-[#6E2B38]">
+                <h3 className="text-sm font-bold text-[#4A1B25] uppercase tracking-wide mb-3.5">
                   The ways people lose money
                 </h3>
-                <ul className="space-y-1.5 text-[13px] text-rose-ink">
+                <ul className="space-y-1.5 text-[13px] text-[#4A1B25]">
                   {[
                     'Share-price declines', 'Company failure', 'Insolvency', 'Dividend cuts',
                     'Excessive company debt', 'Dilution', 'Rights issues', 'Poor management',
@@ -267,7 +267,7 @@ export const StartHerePage: React.FC<{
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {FIRST_SHARE_STEPS.map((s) => (
               <div key={s.step} className="p-5 rounded-2xl bg-surface border border-rule flex gap-4">
-                <span className="w-8 h-8 rounded-lg bg-oxford text-white font-mono-num text-xs flex items-center justify-center shrink-0 on-dark">
+                <span className="w-8 h-8 rounded-lg bg-ink text-white font-mono-num text-xs flex items-center justify-center shrink-0 on-dark">
                   {s.step}
                 </span>
                 <div>
@@ -279,7 +279,7 @@ export const StartHerePage: React.FC<{
           </div>
 
           <div className="mt-8 flex flex-wrap gap-3">
-            <button onClick={onOpenFirstShare} className="px-5 py-3 rounded-full bg-oxford hover:bg-accent text-white text-sm font-semibold transition-colors on-dark">
+            <button onClick={onOpenFirstShare} className="px-5 py-3 rounded-full bg-ink hover:bg-accent text-white text-sm font-semibold transition-colors on-dark">
               Open the full walkthrough
             </button>
             <button onClick={onOpenAssessment} className="px-5 py-3 rounded-full bg-surface border border-rule hover:border-accent text-ink text-sm font-semibold transition-colors">
@@ -325,8 +325,8 @@ export const BehaviourScenarios: React.FC = () => {
                 className={`px-4 py-2.5 rounded-lg border text-[13px] font-medium text-left transition-all ${
                   choices[s.id] === oi
                     ? oi === s.correctIndex
-                      ? 'bg-sage border-sage-ink text-sage-ink'
-                      : 'bg-rose border-rose-ink text-rose-ink'
+                      ? 'bg-sage border-[#2E6B4F] text-[#123f2e]'
+                      : 'bg-rose border-[#6E2B38] text-[#4A1B25]'
                     : 'bg-surface border-rule text-ink-soft hover:border-accent'
                 }`}
               >
@@ -338,7 +338,7 @@ export const BehaviourScenarios: React.FC = () => {
             <div className="mt-4 animate-fade-in">
               <div className={`p-4 rounded-lg border-l-4 ${
                 choices[s.id] === s.correctIndex
-                  ? 'bg-sage border-sage-ink'
+                  ? 'bg-sage border-[#2E6B4F]'
                   : 'bg-brass-tint border-brass'
               }`}>
                 <p className={`text-[11px] font-bold uppercase tracking-wide mb-1.5 ${
@@ -403,7 +403,7 @@ export const LearningPathsPage: React.FC<{
                   <p className="text-[11px] font-bold text-slate-ink uppercase tracking-wide mb-1">
                     Outcome
                   </p>
-                  <p className="text-sm text-slate-ink leading-relaxed">{l.outcome}</p>
+                  <p className="text-sm text-[#1E3A54] leading-relaxed">{l.outcome}</p>
                 </div>
               </div>
 
@@ -514,7 +514,7 @@ export const CoursesPage: React.FC<{ onNavigate: (p: PageRoute) => void }> = ({ 
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search a topic, e.g. rights offer, HEPS, REIT, duration"
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-surface/[0.08] border border-white/20 text-sm text-white placeholder:text-white/65 focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/45 focus-visible:ring-offset-1"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-surface/[0.08] border border-white/20 text-sm text-white placeholder:text-white/65 focus:border-accent focus:outline-none"
             />
           </div>
           <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter by level">
@@ -585,7 +585,7 @@ const SchoolCard: React.FC<{
 
   return (
     <article className="bg-surface rounded-2xl border border-rule overflow-hidden">
-      <button onClick={onToggle} aria-expanded={open} className="w-full text-left p-5 sm:p-6 hover:bg-subtle transition-colors">
+      <button onClick={onToggle} aria-expanded={open} className="w-full text-left p-5 sm:p-6 hover:bg-[#FAF7EF] transition-colors">
         <div className="flex flex-col sm:flex-row sm:items-center gap-4">
           <div className="flex items-center gap-3.5 flex-1">
             <span
@@ -635,7 +635,7 @@ const SchoolCard: React.FC<{
               <p className="text-[11px] font-bold text-brass-ink uppercase tracking-wide mb-1">
                 Compulsory lesson
               </p>
-              <p className="text-sm font-semibold text-brass-ink">{school.compulsoryLesson}</p>
+              <p className="text-sm font-semibold text-[#4A3A18]">{school.compulsoryLesson}</p>
             </div>
           )}
 
@@ -663,14 +663,14 @@ const SchoolCard: React.FC<{
               </h3>
               <div className="flex flex-wrap gap-1.5 max-h-64 overflow-y-auto p-1">
                 {school.topics.map((t) => (
-                  <span key={t} className="text-[11.5px] px-2.5 py-1 rounded-full bg-subtle border border-rule text-ink-soft">
+                  <span key={t} className="text-[11.5px] px-2.5 py-1 rounded-full bg-[#F2EDE1] border border-rule text-ink-soft">
                     {t}
                   </span>
                 ))}
               </div>
               <button
                 onClick={() => onNavigate(school.level === 1 ? 'start-here' : 'learning-paths')}
-                className="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-oxford hover:bg-accent text-white text-[13px] font-semibold transition-colors on-dark"
+                className="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-ink hover:bg-accent text-white text-[13px] font-semibold transition-colors on-dark"
               >
                 Start this school <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
@@ -716,7 +716,7 @@ export const GlossaryPage: React.FC = () => {
               value={query}
               onChange={(e) => { setQuery(e.target.value); setLetter(null); }}
               placeholder="Search for a term, e.g. ex-dividend date, CSDP, dilution"
-              className="w-full pl-10 pr-4 py-3 rounded-xl bg-surface/[0.08] border border-white/20 text-sm text-white placeholder:text-white/65 focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/45 focus-visible:ring-offset-1"
+              className="w-full pl-10 pr-4 py-3 rounded-xl bg-surface/[0.08] border border-white/20 text-sm text-white placeholder:text-white/65 focus:border-accent focus:outline-none"
             />
           </div>
         </div>
@@ -791,7 +791,7 @@ export const GlossaryPage: React.FC = () => {
                       <p className="text-[13.5px] text-ink-soft leading-relaxed">{g.detailed}</p>
                     </div>
                     {g.formula && (
-                      <div className="p-3 rounded-lg bg-oxford text-brass font-mono-num text-[12.5px] overflow-x-auto on-dark">
+                      <div className="p-3 rounded-lg bg-ink text-brass font-mono-num text-[12.5px] overflow-x-auto on-dark">
                         {g.formula}
                       </div>
                     )}
@@ -801,18 +801,18 @@ export const GlossaryPage: React.FC = () => {
                 <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="p-3.5 rounded-xl bg-slate-tint">
                     <p className="text-[10.5px] font-bold text-slate-ink uppercase tracking-wide mb-1">Why it matters</p>
-                    <p className="text-[13px] text-slate-ink leading-relaxed">{g.whyItMatters}</p>
+                    <p className="text-[13px] text-[#1E3A54] leading-relaxed">{g.whyItMatters}</p>
                   </div>
                   <div className="p-3.5 rounded-xl bg-brass-tint">
                     <p className="text-[10.5px] font-bold text-brass-ink uppercase tracking-wide mb-1">Common mistake</p>
-                    <p className="text-[13px] text-brass-ink leading-relaxed">{g.commonMistake}</p>
+                    <p className="text-[13px] text-[#4A3A18] leading-relaxed">{g.commonMistake}</p>
                   </div>
                 </div>
 
                 <div className="mt-4 flex flex-wrap items-center gap-2">
                   <span className="text-[10.5px] font-mono-num uppercase tracking-wider text-faint">Related:</span>
                   {g.related.map((r) => (
-                    <span key={r} className="text-[11.5px] px-2.5 py-1 rounded-full bg-subtle border border-rule text-muted">
+                    <span key={r} className="text-[11.5px] px-2.5 py-1 rounded-full bg-[#F2EDE1] border border-rule text-muted">
                       {r}
                     </span>
                   ))}
@@ -857,15 +857,15 @@ export const CaseStudiesPage: React.FC<{ onNavigate: (p: PageRoute) => void }> =
               <button
                 onClick={() => setOpen(open === cs.id ? null : cs.id)}
                 aria-expanded={open === cs.id}
-                className="w-full text-left p-6 hover:bg-subtle transition-colors"
+                className="w-full text-left p-6 hover:bg-[#FAF7EF] transition-colors"
               >
                 <div className="flex items-start justify-between gap-4">
                   <div>
                     <div className="flex flex-wrap items-center gap-2 mb-2">
-                      <span className="text-[10.5px] font-mono-num uppercase tracking-wider px-2.5 py-1 rounded-full bg-oxford text-white font-bold on-dark">
+                      <span className="text-[10.5px] font-mono-num uppercase tracking-wider px-2.5 py-1 rounded-full bg-ink text-white font-bold on-dark">
                         {cs.category}
                       </span>
-                      <span className="text-[10.5px] font-mono-num uppercase tracking-wider px-2.5 py-1 rounded-full bg-subtle text-muted font-bold">
+                      <span className="text-[10.5px] font-mono-num uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#F2EDE1] text-muted font-bold">
                         Level {cs.level}
                       </span>
                     </div>
@@ -901,13 +901,13 @@ export const CaseStudiesPage: React.FC<{ onNavigate: (p: PageRoute) => void }> =
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div className="p-4 rounded-xl bg-sage border-l-4 border-sage-ink">
+                    <div className="p-4 rounded-xl bg-sage border-l-4 border-[#2E6B4F]">
                       <p className="text-[10.5px] font-bold text-sage-ink uppercase tracking-wide mb-1.5">Historical fact</p>
-                      <p className="text-[13px] text-sage-ink leading-relaxed">{cs.factsVsIllustrations.fact}</p>
+                      <p className="text-[13px] text-[#123f2e] leading-relaxed">{cs.factsVsIllustrations.fact}</p>
                     </div>
                     <div className="p-4 rounded-xl bg-brass-tint border-l-4 border-brass">
                       <p className="text-[10.5px] font-bold text-brass-ink uppercase tracking-wide mb-1.5">Hypothetical illustration</p>
-                      <p className="text-[13px] text-brass-ink leading-relaxed">{cs.factsVsIllustrations.illustration}</p>
+                      <p className="text-[13px] text-[#4A3A18] leading-relaxed">{cs.factsVsIllustrations.illustration}</p>
                     </div>
                   </div>
 
@@ -925,7 +925,7 @@ export const CaseStudiesPage: React.FC<{ onNavigate: (p: PageRoute) => void }> =
                     </ul>
                   </div>
 
-                  <p className="text-[11.5px] text-faint bg-subtle rounded-lg p-3.5 leading-relaxed">
+                  <p className="text-[11.5px] text-faint bg-[#F2EDE1] rounded-lg p-3.5 leading-relaxed">
                     <strong>Note:</strong> {cs.disclaimer}
                   </p>
                 </div>
@@ -1057,7 +1057,7 @@ export const AgmSchoolPage: React.FC<{ onNavigate: (p: PageRoute) => void }> = (
               {resolutions.map((r) => (
                 <div key={r.id} className="bg-surface rounded-2xl border border-rule p-6">
                   <div className="flex flex-wrap items-center gap-2 mb-2.5">
-                    <span className="text-[10.5px] font-mono-num uppercase tracking-wider px-2.5 py-1 rounded-full bg-oxford text-white font-bold on-dark">
+                    <span className="text-[10.5px] font-mono-num uppercase tracking-wider px-2.5 py-1 rounded-full bg-ink text-white font-bold on-dark">
                       {r.title.split(':')[0]}
                     </span>
                   </div>
@@ -1073,7 +1073,7 @@ export const AgmSchoolPage: React.FC<{ onNavigate: (p: PageRoute) => void }> = (
                         aria-pressed={vote[r.id] === o}
                         className={`px-4 py-2 rounded-full text-[12.5px] font-semibold border transition-all ${
                           vote[r.id] === o
-                            ? 'bg-oxford border-oxford text-paper'
+                            ? 'bg-ink border-[#23262B] text-white'
                             : 'bg-surface border-rule text-ink-soft hover:border-accent'
                         } on-dark`}
                       >
@@ -1083,11 +1083,11 @@ export const AgmSchoolPage: React.FC<{ onNavigate: (p: PageRoute) => void }> = (
                   </div>
 
                   {vote[r.id] && (
-                    <div className="mt-4 p-4 rounded-xl bg-slate-tint border-l-4 border-slate-ink animate-fade-in">
+                    <div className="mt-4 p-4 rounded-xl bg-slate-tint border-l-4 border-[#31597F] animate-fade-in">
                       <p className="text-[10.5px] font-bold text-slate-ink uppercase tracking-wide mb-1.5">
                         What to consider
                       </p>
-                      <p className="text-[13.5px] text-slate-ink leading-relaxed">{r.neutral}</p>
+                      <p className="text-[13.5px] text-[#1E3A54] leading-relaxed">{r.neutral}</p>
                       <p className="text-[11.5px] text-slate-ink mt-2.5 italic">
                         Voting decisions can have consequences. This is education, not a recommendation
                         on how to vote in any real meeting.
@@ -1156,7 +1156,7 @@ export const HelpPage: React.FC<{ onNavigate: (p: PageRoute) => void }> = ({ onN
         </div>
 
         <p className="mt-8 text-[11.5px] text-faint leading-relaxed">
-          Last reviewed: 4 December 2026. Next scheduled review: 4 June 2027. Content is educational
+          Last reviewed: 4 October 2026. Next scheduled review: 4 April 2027. Content is educational
           only and is not financial, legal or tax advice.
         </p>
       </div>

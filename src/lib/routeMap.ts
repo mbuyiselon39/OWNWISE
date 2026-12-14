@@ -1,4 +1,5 @@
 import { PageRoute } from '../types';
+import { siteRoot } from './assets';
 
 /**
  * CANONICAL URL ARCHITECTURE
@@ -201,7 +202,7 @@ export function routeFromPath(raw: string | undefined | null): PageRoute | null 
 
 /** Absolute canonical URL, used for <link rel="canonical">. */
 export const absoluteCanonical = (route: PageRoute): string => {
-  const site = 'https://ownwise.og365capital.co.za';
+  const site = siteRoot();
   return route === 'home' ? `${site}/` : `${site}${pathFor(route)}`;
 };
 

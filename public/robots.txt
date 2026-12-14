@@ -2,20 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /account/
 
-# AI answer and retrieval crawlers
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: Claude-SearchBot
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-
 # Ad crawlers explicitly permitted
 User-agent: Mediapartners-Google
 Allow: /
@@ -29,4 +15,4 @@ Allow: /
 # Legacy flat URLs are 301-redirected to the library structure.
 # The redirect table lives in /docs/redirects/ and mirrors src/lib/routeMap.ts.
 
-Sitemap: https://ownwise.og365capital.co.za/sitemap.xml
+Sitemap: https://ownwise.academy/sitemap.xml
