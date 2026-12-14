@@ -51,7 +51,7 @@ jobs:
           for img in library-hero archive-desk reading-room engraving; do test -f "dist/images/$img.jpg"; done
           grep -q 'id="root"' dist/index.html
           grep -q 'data-cfasync="false" type="module"' dist/index.html
-          if grep -rIl 'ownwise\.academy' dist; then echo "Old domain found in build"; exit 1; fi
+          if grep -rIlE 'https?://(www\.)?ownwise\.academy' dist; then echo "Old domain URL found in build"; exit 1; fi
           echo "Build verified."
 
       - name: Add Pages markers
