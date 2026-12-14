@@ -1,7 +1,5 @@
-# Cloudflare Pages build and output configuration.
+# Cloudflare Pages project configuration.
+# The build command is configured in Cloudflare Pages > Settings > Builds.
 name = "ownwise-academy"
 compatibility_date = "2026-12-14"
 pages_build_output_dir = "./dist"
-
-[build]
-command = "npm run build"
