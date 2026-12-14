@@ -122,7 +122,7 @@ without a rebuild.
 3. Create `public/CNAME` containing the bare domain, for example:
 
    ```
-   ownwise.academy
+   ownwise.og365capital.co.za
    ```
 
 4. Rebuild and redeploy. GitHub provisions TLS automatically.

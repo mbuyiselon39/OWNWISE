@@ -1,6 +1,3 @@
 # OwnWise Academy ads.txt
 # Google AdSense publisher verification.
-# Replace pub-0000000000000000 with the live OwnWise Academy publisher ID
-# before the advertising slot is activated. Do not run ads until the
-# privacy notice, cookie notice and consent mechanism are live.
-google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+google.com, pub-1433593703273242, DIRECT, f08c47fec0942fa0

@@ -9,11 +9,23 @@ desk, practice rooms, archives and downloadable study materials.
 
 ## Live deployment
 
-| Target | URL | Status |
+| Target | URL | Notes |
 |---|---|---|
+| Production | `https://ownwise.og365capital.co.za/` | Served from this repository's `main` branch |
+| GitHub Pages | `https://mbuyiselon39.github.io/OWNWISE/` | Needs Settings > Pages > Source = **GitHub Actions** (one-time) |
+| Repository | `https://github.com/mbuyiselon39/OWNWISE` | |
+
+Hosting notes:
+
+- Build command `npm run build`, output directory `dist`. No environment variables.
+- If the page is blank behind Cloudflare, turn off **Rocket Loader** for the domain. The build
+  also tags every script with `data-cfasync="false"` so Rocket Loader leaves it alone.
+- The site is a static build with no server or database.
+
+---|---|---|
 | GitHub Pages | `https://mbuyiselon39.github.io/OWNWISE/` | Ready to deploy |
 | Repository | `https://github.com/mbuyiselon39/OWNWISE` | Target remote |
-| Intended custom domain | `https://ownwise.academy/` | Optional, see `DEPLOY.md` |
+| Intended custom domain | `https://ownwise.og365capital.co.za/` | Optional, see `DEPLOY.md` |
 
 The site is a static build. There is no server, no database and no runtime
 dependency. Everything is generated at build time into `dist/`.

@@ -11,12 +11,14 @@
  */
 export const asset = (path: string): string => {
   const clean = path.replace(/^\/+/, '');
-  return `./${clean}`;
+  // Resolved against the deployment root (not the current URL) so images still
+  // load when a page is opened directly on a deep path such as /library/foundations/.
+  return `${deploymentBase()}${clean}`;
 };
 
 /** Absolute URL of the current deployment root, used for canonicals and sharing. */
 export function deploymentBase(): string {
-  if (typeof window === 'undefined') return 'https://ownwise.academy/';
+  if (typeof window === 'undefined') return 'https://ownwise.og365capital.co.za/';
   const { origin, pathname } = window.location;
 
   // Root domain or custom domain deployment.
@@ -38,11 +40,11 @@ export function deploymentBase(): string {
  * domain that may not be configured yet.
  */
 export function siteRoot(): string {
-  if (typeof window === 'undefined') return 'https://ownwise.academy';
+  if (typeof window === 'undefined') return 'https://ownwise.og365capital.co.za';
   const { origin, pathname } = window.location;
   if (origin.includes('github.io')) {
     const segment = pathname.split('/').filter(Boolean)[0];
     return segment ? `${origin}/${segment}` : origin;
   }
-  return 'https://ownwise.academy';
+  return 'https://ownwise.og365capital.co.za';
 }

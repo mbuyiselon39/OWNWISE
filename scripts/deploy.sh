@@ -43,7 +43,7 @@ git add -A
 if git diff --cached --quiet; then
   echo "No changes to commit."
 else
-  git -c user.name="OwnWise Academy" -c user.email="deploy@ownwise.academy" \
+  git -c user.name="OwnWise Academy" -c user.email="deploy@ownwise.og365capital.co.za" \
       commit -m "Deploy OwnWise Academy library"
 fi
 git remote remove origin >/dev/null 2>&1 || true
