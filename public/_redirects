@@ -1,0 +1,3 @@
+# Preserve clean, crawlable application URLs on Cloudflare Pages.
+# Existing static files are served normally; unknown routes fall back to the app shell.
+/* /index.html 200
