@@ -181,8 +181,8 @@ export const pathFor = (route: PageRoute): string => ROUTE_PATHS[route] ?? '/';
 /** Canonical path for a lesson, used by links, canonicals and the sitemap. */
 export const lessonPath = (schoolId: string, slug: string) => `/library/${schoolId}/${slug}/`;
 
-/** Full hash URL for a route key, used by the client router. */
-export const hashFor = (route: PageRoute): string => `#${pathFor(route)}`;
+/** Canonical browser URL for a route key, used by the client router. */
+export const hashFor = (route: PageRoute): string => pathFor(route);
 
 const CANONICAL_LOOKUP: Record<string, PageRoute> = Object.entries(ROUTE_PATHS).reduce(
   (acc, [route, path]) => {
