@@ -1,0 +1,46 @@
+# OwnWise Academy
+
+> Free South African investor education. Understand money, investing, shares, markets, financial statements, portfolio construction and investor protection without stock hype or promises of wealth.
+
+## About
+OwnWise Academy is an educational library for readers in South Africa. Content is written in South African English (en-ZA), uses South African examples and ZAR where appropriate, and explains concepts rather than recommending securities.
+
+## Important scope
+- Education only, not personalised financial, investment, legal or tax advice.
+- OwnWise does not recommend specific securities, manage money or execute trades.
+- Simulators and market examples may use fictional instruments or illustrative values. Do not treat them as live market data.
+- Returns are not guaranteed and investments can lose value.
+
+## Main sections
+- [Home](https://ownwise.og365capital.co.za/)
+- [Library](https://ownwise.og365capital.co.za/library/)
+- [Foundations](https://ownwise.og365capital.co.za/library/foundations/)
+- [Investment instruments](https://ownwise.og365capital.co.za/library/instruments/)
+- [Technical analysis](https://ownwise.og365capital.co.za/library/technical-analysis/)
+- [Fundamental analysis](https://ownwise.og365capital.co.za/library/fundamental-analysis/)
+- [Trading frameworks](https://ownwise.og365capital.co.za/library/trading-frameworks/)
+- [Long-term investing](https://ownwise.og365capital.co.za/library/long-term-investing/)
+- [Behaviour and investor protection](https://ownwise.og365capital.co.za/library/behaviour-and-protection/)
+- [Orientation course](https://ownwise.og365capital.co.za/orientation/)
+- [Study paths](https://ownwise.og365capital.co.za/study-paths/)
+- [Reference desk](https://ownwise.og365capital.co.za/reference/)
+- [Investment glossary](https://ownwise.og365capital.co.za/reference/glossary/)
+- [Calculators](https://ownwise.og365capital.co.za/reference/calculators/)
+- [Practice rooms](https://ownwise.og365capital.co.za/practice/paper-trading/)
+- [Case studies](https://ownwise.og365capital.co.za/archives/case-studies/)
+- [About](https://ownwise.og365capital.co.za/about/)
+- [Policies and educational disclaimer](https://ownwise.og365capital.co.za/policies/)
+
+## Frequently explained concepts
+- What a share represents and how company ownership works.
+- Differences between shares, ETFs, unit trusts, bonds and listed property.
+- Market capitalisation, dividends, ex-dividend dates and rights offers.
+- Financial statements, cash flow, valuation ratios and company analysis.
+- Portfolio diversification, fees, concentration and investment risk.
+- Trading orders, position sizing, leverage and loss recovery.
+- South African investor protection and common investment scams.
+
+## Discovery
+- XML sitemap: https://ownwise.og365capital.co.za/sitemap.xml
+- Robots policy: https://ownwise.og365capital.co.za/robots.txt
+- Search engine and AI crawlers may index public educational pages. Account and search utility routes are not intended as search landing pages.
