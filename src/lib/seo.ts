@@ -582,6 +582,11 @@ export function applySeo(route: PageRoute, lesson?: Lesson) {
   };
 
   set('meta[name="description"]', 'content', description);
+  const noIndex = route === 'search' || route === 'dashboard' || route === 'not-found';
+  set('meta[name="robots"]', 'content', noIndex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1');
+  set('meta[name="googlebot"]', 'content', noIndex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1');
+  set('link[rel="alternate"][hreflang="en-ZA"]', 'href', canonical);
+  set('link[rel="alternate"][hreflang="x-default"]', 'href', canonical);
   set('meta[name="keywords"]', 'content', (lesson ? lesson.objectives.join(', ') : meta.keywords.join(', ')));
   set('link[rel="canonical"]', 'href', canonical);
   set('meta[property="og:title"]', 'content', title);
@@ -589,6 +594,8 @@ export function applySeo(route: PageRoute, lesson?: Lesson) {
   set('meta[property="og:url"]', 'content', canonical);
   set('meta[property="og:type"]', 'content', meta.type ?? (lesson ? 'article' : 'website'));
   set('meta[property="og:locale"]', 'content', 'en_ZA');
+  set('meta[property="og:image"]', 'content', `${SITE}/og-image.png`);
+  set('meta[name="twitter:image"]', 'content', `${SITE}/og-image.png`);
   set('meta[name="twitter:title"]', 'content', title);
   set('meta[name="twitter:description"]', 'content', description);
   set('meta[name="twitter:card"]', 'content', 'summary_large_image');
