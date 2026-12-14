@@ -1,4 +1,4 @@
-name: Build and deploy
+name: Build and verify
 
 on:
   push:
@@ -9,16 +9,14 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages-${{ github.ref }}
+  group: ownwise-build-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   build:
-    name: Build
+    name: Type-check and production build
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -40,23 +38,27 @@ jobs:
       - name: Build production bundle
         run: npm run build
 
-      - name: Verify the build
+      - name: Verify production output
         run: |
-          set -e
+          set -euo pipefail
           test -s dist/index.html
           test -f dist/robots.txt
           test -f dist/sitemap.xml
           test -f dist/ads.txt
           test -f dist/og-image.png
-          for img in library-hero archive-desk reading-room engraving; do test -f "dist/images/$img.jpg"; done
+          for img in library-hero archive-desk reading-room engraving; do
+            test -f "dist/images/$img.jpg"
+          done
           grep -q 'id="root"' dist/index.html
           grep -q 'data-cfasync="false" type="module"' dist/index.html
-          if grep -rIlE 'https?://(www\.)?ownwise\.academy' dist; then echo "Old domain URL found in build"; exit 1; fi
-          echo "Build verified."
+          if grep -rIlE 'https?://(www\.)?ownwise\.academy' dist; then
+            echo "Old domain URL found in build"
+            exit 1
+          fi
+          echo "OwnWise production build verified."
 
-      - name: Add Pages markers
+      - name: Preserve static-host deep links
         run: |
-          # Prevent Jekyll processing, and let deep links (/library/...) reach the app on GitHub Pages.
           touch dist/.nojekyll
           cp dist/index.html dist/404.html
           {
@@ -64,29 +66,3 @@ jobs:
             echo "Commit: ${GITHUB_SHA}"
             echo "Ref: ${GITHUB_REF_NAME}"
           } > dist/build-info.txt
-
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-
-  deploy:
-    name: Deploy to GitHub Pages
-    needs: build
-    if: github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      # Tries to switch Pages on with the Actions source. Needs repo admin rights, so it may be
-      # skipped; if Pages is still off the deploy step below fails with a clear message.
-      - name: Enable GitHub Pages (best effort)
-        uses: actions/configure-pages@v5
-        with:
-          enablement: true
-        continue-on-error: true
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
