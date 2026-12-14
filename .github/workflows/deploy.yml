@@ -51,6 +51,10 @@ jobs:
           done
           grep -q 'id="root"' dist/index.html
           grep -q 'data-cfasync="false" type="module"' dist/index.html
+          if grep -qE 'src=["\x27]/src/main\.tsx' dist/index.html; then
+            echo "Development entry point leaked into production HTML; refusing deployment."
+            exit 1
+          fi
           if grep -rIlE 'https?://(www\.)?ownwise\.academy' dist; then
             echo "Old domain URL found in build"
             exit 1
