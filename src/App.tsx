@@ -88,7 +88,7 @@ export function App() {
   const openLesson = useCallback((l: Lesson) => {
     setLessonSlug(l.slug);
     setPage('lesson');
-    const next = `#${lessonPathForSchool(l.schoolId, l.slug)}`;
+    const next = lessonPathForSchool(l.schoolId, l.slug);
     if (window.location.hash !== next) window.history.pushState(null, '', next);
     window.scrollTo({ top: 0, behavior: 'smooth' });
     setToast(`Opened: ${l.title}`);
