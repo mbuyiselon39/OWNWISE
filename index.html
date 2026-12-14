@@ -283,6 +283,28 @@
   </div>
 </noscript>
     <div id="root"></div>
+    <!-- Watchdog: if the app has not drawn anything after load, say so instead of leaving a blank page. -->
+    <script data-cfasync="false">
+      (function () {
+        var errors = [];
+        window.addEventListener('error', function (e) { errors.push(e.message || 'Script error'); });
+        window.addEventListener('unhandledrejection', function (e) { errors.push(String(e.reason)); });
+        window.addEventListener('load', function () {
+          setTimeout(function () {
+            var root = document.getElementById('root');
+            if (!root || root.firstElementChild) return;
+            var box = document.createElement('main');
+            box.style.cssText = 'max-width:640px;margin:15vh auto;padding:0 24px;font-family:Georgia,serif;color:#23262b';
+            var h = document.createElement('h1'); h.textContent = 'OwnWise Academy';
+            var p = document.createElement('p'); p.textContent = 'The library could not start in this browser. Please reload the page. If it keeps happening, disable any script blockers for this site.';
+            var a = document.createElement('a'); a.href = location.href; a.textContent = 'Reload'; a.style.fontWeight = '700';
+            box.appendChild(h); box.appendChild(p); box.appendChild(a);
+            if (errors.length) { var d = document.createElement('pre'); d.style.cssText = 'font-size:12px;white-space:pre-wrap;color:#8a2b2b'; d.textContent = errors.slice(0, 3).join('\n'); box.appendChild(d); }
+            root.appendChild(box);
+          }, 4000);
+        });
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
