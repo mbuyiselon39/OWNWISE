@@ -17,12 +17,15 @@ import {
 } from 'lucide-react';
 import { PageRoute } from '../types';
 import { OwnWiseLogo } from './Logo';
+import { ThemeToggle } from './ThemeToggle';
 import { WINGS, LIBRARY_ANNEXES } from '../data/library';
+import { CALCULATORS } from '../data/tools';
 
 interface HeaderProps {
   currentPage: PageRoute;
   onNavigate: (page: PageRoute) => void;
-  onOpenSearch: () => void;
+  /** The element that opened search is passed back so focus can return to it. */
+  onOpenSearch: (trigger?: HTMLElement) => void;
 }
 
 type MenuId = 'library' | 'reference' | 'practice' | 'archives' | null;
@@ -96,10 +99,11 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onOpenS
             <button onClick={() => go('organisations')} className="hidden sm:inline text-paper/60 hover:text-brass transition-colors">
               For organisations
             </button>
-            <button onClick={() => go('help')} className="text-paper/60 hover:text-brass transition-colors">
+            <button onClick={() => go('help')} className="hidden sm:inline text-paper/60 hover:text-brass transition-colors">
               Help
             </button>
-            <span className="hidden md:inline text-paper/65 font-mono-num">Revised 4 Oct 2026</span>
+            <span className="hidden md:inline text-paper/65 font-mono-num">Revised December 2026</span>
+            <ThemeToggle labelled />
           </nav>
         </div>
       </div>
@@ -172,8 +176,9 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onOpenS
         </nav>
 
         <div className="flex items-center gap-2 shrink-0">
+          <ThemeToggle className="sm:hidden" />
           <button
-            onClick={onOpenSearch}
+            onClick={(event) => onOpenSearch(event.currentTarget)}
             className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-sm border border-paper/20 text-[12.5px] text-paper/80 hover:border-brass/60 hover:text-paper transition-colors"
             aria-label="Search the library catalogue"
           >
@@ -205,7 +210,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onOpenS
 
       {/* Mega menus */}
       {openMenu && (
-        <div className="hidden lg:block border-t border-paper/10 bg-[#1B2C49] shadow-2xl animate-fade-in">
+        <div className="hidden lg:block border-t border-paper/10 bg-navy shadow-2xl animate-fade-in">
           <div className="max-w-[1180px] mx-auto px-6 py-7">
             {openMenu === 'library' && (
               <div className="grid grid-cols-12 gap-8">
@@ -263,7 +268,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onOpenS
                 <div className="col-span-9 grid grid-cols-2 gap-3">
                   {[
                     { r: 'glossary' as PageRoute, icon: FileText, t: 'Investment dictionary', s: 'Terms with examples, formulas and common mistakes' },
-                    { r: 'calculators' as PageRoute, icon: Calculator, t: 'Calculators', s: 'Nineteen tools with formulas and assumptions' },
+                    { r: 'calculators' as PageRoute, icon: Calculator, t: 'Calculators', s: `${CALCULATORS.length} tools with formulas and assumptions` },
                     { r: 'terminal' as PageRoute, icon: LineChart, t: 'Market terminal', s: 'A study screen built on fictional instruments' },
                     { r: 'help' as PageRoute, icon: BookOpen, t: 'Help centre', s: 'The questions readers ask most often' },
                   ].map((x) => {
@@ -373,6 +378,16 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onOpenS
               </div>
             </div>
           ))}
+
+          <div className="border-t border-paper/10 pt-4">
+            <p className="font-mono-num text-[10px] uppercase tracking-[0.2em] text-brass mb-2">Reading surface</p>
+            <div className="flex items-center justify-between gap-3">
+              <span className="text-[12px] text-paper/70 leading-snug">
+                Paper is the default. Night mode lowers the glare for long evening reading.
+              </span>
+              <ThemeToggle labelled className="shrink-0" />
+            </div>
+          </div>
 
           <p className="text-[11px] text-paper/65 leading-relaxed border-t border-paper/10 pt-4">
             OwnWise Academy provides financial education only. We do not recommend investments, tell you what to

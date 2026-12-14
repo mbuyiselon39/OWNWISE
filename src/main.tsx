@@ -23,7 +23,7 @@ class ApplicationBoundary extends Component<BoundaryProps, BoundaryState> {
         <main className="mx-auto max-w-5xl px-6 py-16 text-ink">
           <p className="font-mono-num text-xs uppercase tracking-[0.16em] text-brass">OwnWise Academy</p>
           <h1 className="mt-4 text-4xl">The learning library is still available.</h1>
-          <p className="mt-4 max-w-2xl text-slate-600">An interactive feature could not start. You can continue to the core lessons and reference material using these links while we resolve the issue.</p>
+          <p className="mt-4 max-w-2xl text-muted">An interactive feature could not start. You can continue to the core lessons and reference material using these links while we resolve the issue.</p>
           <nav aria-label="Fallback navigation" className="mt-8 flex flex-wrap gap-4">
             <a className="rounded border border-rule px-4 py-3 font-semibold text-forest" href="/library/">Browse the library</a>
             <a className="rounded border border-rule px-4 py-3 font-semibold text-forest" href="/orientation/">Start here</a>

@@ -5,6 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 
+    <!--
+      Reading-surface preference, applied before first paint so the page never
+      flashes paper when the reader chose night mode (or their OS did).
+      Kept inline and dependency-free: it must run before the stylesheet.
+    -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('ow-theme');
+          var dark = stored === 'dark' || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+          document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+        } catch (error) {
+          /* storage blocked: fall back to the light paper surface */
+        }
+      })();
+    </script>
+
     <!-- Primary SEO -->
     <title>OwnWise Academy | A South African Library of Investor Education</title>
     <meta
@@ -22,7 +40,8 @@
     <meta name="author" content="OwnWise Academy" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="googlebot" content="index, follow" />
-    <meta name="theme-color" content="#15243D" />
+    <meta name="theme-color" content="#15243D" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0E1A2E" media="(prefers-color-scheme: dark)" />
     <meta name="rating" content="general" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="geo.region" content="ZA" />

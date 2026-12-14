@@ -349,6 +349,46 @@ export const CALCULATORS: CalculatorSpec[] = [
     assumptions: ['Constant inflation and return', 'No tax on growth modelled'],
     outputLabel: 'Purchasing power in today\'s money',
   },
+  {
+    id: 'savings-goal',
+    name: 'Savings Goal Calculator',
+    group: 'Money basics',
+    icon: 'Target',
+    purpose: 'Work out the monthly amount needed to reach a stated goal by a stated date, in today\'s money and in future money.',
+    inputs: [
+      { key: 'goal', label: 'Amount you want to have (R)', type: 'currency', default: 250000, min: 1000, max: 100000000, step: 1000, help: 'The cash you need on the day, stated in today\'s rands.' },
+      { key: 'current', label: 'Amount you already have (R)', type: 'currency', default: 20000, min: 0, max: 100000000, step: 1000, help: 'Money already set aside and committed to this goal.' },
+      { key: 'years', label: 'Years until you need it', type: 'number', default: 5, min: 1, max: 50, step: 1, help: 'However long it really is, not however long you would prefer.' },
+      { key: 'rate', label: 'Assumed annual return (%)', type: 'number', default: 7, min: 0, max: 30, step: 0.5, help: 'An illustration only. Set this to 0% to see the honest no-growth case.' },
+      { key: 'inflation', label: 'Assumed inflation (%)', type: 'number', default: 5, min: 0, max: 30, step: 0.5, help: 'Used to show what the goal costs later if prices keep rising while you save.' },
+    ],
+    formula: 'Monthly saving = (Goal inflated to the deadline - Current grown to the deadline) / Future value of R1 per month',
+    explanation: [
+      'A goal stated in today\'s rands costs more in future rands if prices rise. This inflates the target, grows your existing savings, and converts the remaining gap into a monthly contribution.',
+      'The final division uses an annuity factor, because each monthly contribution compounds for a different length of time. Spreadsheet software calls this a future-value-of-annuity calculation.',
+    ],
+    assumptions: ['Contributions are made at the end of each month', 'The return is constant and stated after fees', 'Inflation applies evenly to the cost of the goal', 'No tax is modelled'],
+    outputLabel: 'Monthly saving needed',
+  },
+  {
+    id: 'debt-payoff',
+    name: 'Debt Payoff Planner',
+    group: 'Money basics',
+    icon: 'CreditCard',
+    purpose: 'See how long a debt takes to clear at a fixed monthly payment, and how much interest that costs.',
+    inputs: [
+      { key: 'balance', label: 'Amount owed (R)', type: 'currency', default: 45000, min: 100, max: 100000000, step: 500, help: 'The outstanding balance, not the original loan amount.' },
+      { key: 'rate', label: 'Annual interest rate (%)', type: 'number', default: 22, min: 0, max: 60, step: 0.5, help: 'Use the rate printed on your statement. Unsecured credit is often far above the repo rate.' },
+      { key: 'payment', label: 'Monthly payment you can afford (R)', type: 'currency', default: 2000, min: 50, max: 10000000, step: 100, help: 'A fixed rand amount. It must exceed the monthly interest, or the balance never falls.' },
+    ],
+    formula: 'Months to clear = -ln(1 - (Balance x Monthly rate / Payment)) / ln(1 + Monthly rate)',
+    explanation: [
+      'Interest is charged on the whole balance, so at 22% a year about 1.83% is added each month before the payment reduces it.',
+      'If the payment does not cover that interest, the balance grows. Paying more early has a disproportionate effect because the interest saved would itself have compounded against you.',
+    ],
+    assumptions: ['No new spending is added to the balance', 'The interest rate stays fixed', 'Monthly account fees are excluded', 'Every payment is made on time'],
+    outputLabel: 'Months to clear the debt',
+  },
 ];
 
 /* ------------------------------------------------------------------ */

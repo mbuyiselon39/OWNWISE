@@ -57,7 +57,7 @@ export const AboutPage: React.FC<{ onNavigate: (p: PageRoute) => void }> = ({ on
             legal footer.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div className="p-6 rounded-2xl bg-sage border-l-4 border-[#2E6B4F]">
+            <div className="p-6 rounded-2xl bg-sage border-l-4 border-sage-ink">
               <h3 className="text-[11px] font-bold text-sage-ink uppercase tracking-wide mb-3.5">What we are</h3>
               <ul className="space-y-2.5">
                 {[
@@ -69,14 +69,14 @@ export const AboutPage: React.FC<{ onNavigate: (p: PageRoute) => void }> = ({ on
                   'A scam-awareness resource',
                   'A shareholder and AGM education platform',
                 ].map((x) => (
-                  <li key={x} className="flex items-start gap-2.5 text-[13.5px] text-[#123f2e]">
+                  <li key={x} className="flex items-start gap-2.5 text-[13.5px] text-sage-ink">
                     <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
                     <span>{x}</span>
                   </li>
                 ))}
               </ul>
             </div>
-            <div className="p-6 rounded-2xl bg-rose border-l-4 border-[#6E2B38]">
+            <div className="p-6 rounded-2xl bg-rose border-l-4 border-rose-ink">
               <h3 className="text-[11px] font-bold text-burgundy uppercase tracking-wide mb-3.5">What we are not</h3>
               <ul className="space-y-2.5">
                 {[
@@ -88,7 +88,7 @@ export const AboutPage: React.FC<{ onNavigate: (p: PageRoute) => void }> = ({ on
                   'A place that executes trades or holds client money',
                   'A promoter of any investment scheme',
                 ].map((x) => (
-                  <li key={x} className="flex items-start gap-2.5 text-[13.5px] text-[#4A1B25]">
+                  <li key={x} className="flex items-start gap-2.5 text-[13.5px] text-rose-ink">
                     <XCircle className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
                     <span>{x}</span>
                   </li>
@@ -188,8 +188,8 @@ export const AboutPage: React.FC<{ onNavigate: (p: PageRoute) => void }> = ({ on
         </div>
 
         <div className="p-6 rounded-2xl bg-brass-tint border-l-4 border-brass">
-          <h2 className="text-lg font-bold text-[#4A3A18] mb-2.5">Important regulatory note</h2>
-          <p className="text-[13.5px] text-[#4A3A18] leading-relaxed">
+          <h2 className="text-lg font-bold text-brass-ink mb-2.5">Important regulatory note</h2>
+          <p className="text-[13.5px] text-brass-ink leading-relaxed">
             OwnWise Academy is structured as a financial education service, not as personalised financial
             advice. A disclaimer does not by itself remove legal or regulatory obligations. Before public
             launch, and periodically thereafter, the precise services and features offered must be
@@ -200,10 +200,10 @@ export const AboutPage: React.FC<{ onNavigate: (p: PageRoute) => void }> = ({ on
         </div>
 
         <div className="flex flex-wrap gap-3">
-          <button onClick={() => onNavigate('legal')} className="px-5 py-3 rounded-full bg-ink hover:bg-accent text-white text-sm font-semibold transition-colors on-dark">
+          <button onClick={() => onNavigate('legal')} className="px-5 py-3 rounded-full bg-oxford hover:bg-accent text-white text-sm font-semibold transition-colors on-dark">
             Read our legal and disclosure pages
           </button>
-          <button onClick={() => onNavigate('organisations')} className="px-5 py-3 rounded-full border border-rule hover:border-[#23262B] text-ink text-sm font-semibold transition-colors">
+          <button onClick={() => onNavigate('organisations')} className="px-5 py-3 rounded-full border border-rule hover:border-ink text-ink text-sm font-semibold transition-colors">
             Work with us
           </button>
         </div>
@@ -273,7 +273,7 @@ export const WellnessPage: React.FC<{ onNavigate: (p: PageRoute) => void }> = ({
 
             <div className="p-7 rounded-2xl bg-oxford text-white on-dark">
               <h2 className="text-xl font-bold mb-4">What we will never do in a wellness programme</h2>
-              <ul className="space-y-2.5 text-[13.5px] text-white/85">
+              <ul className="space-y-2.5 text-[13.5px] text-ink-soft">
                 {[
                   'Sell or promote a financial product to your employees',
                   'Collect individual income, debt or account information',
@@ -283,7 +283,7 @@ export const WellnessPage: React.FC<{ onNavigate: (p: PageRoute) => void }> = ({
                   'Present past performance as an expectation',
                 ].map((x) => (
                   <li key={x} className="flex items-start gap-2.5">
-                    <XCircle className="w-4 h-4 mt-0.5 shrink-0 text-[#D89AA5]" aria-hidden="true" />
+                    <XCircle className="w-4 h-4 mt-0.5 shrink-0 text-rose-ink" aria-hidden="true" />
                     <span>{x}</span>
                   </li>
                 ))}
@@ -360,7 +360,7 @@ export const OrganisationsPage: React.FC<{ onNavigate: (p: PageRoute) => void }>
           <div className="lg:col-span-5 space-y-3">
             {CORE_TRUTHS.slice(0, 5).map((t) => (
               <div key={t} className="p-4 rounded-xl bg-surface/[0.06] border border-white/10">
-                <p className="text-[13px] text-white/85 leading-snug">{t}</p>
+                <p className="text-[13px] text-ink-soft leading-snug">{t}</p>
               </div>
             ))}
           </div>
@@ -390,8 +390,8 @@ export const OrganisationsPage: React.FC<{ onNavigate: (p: PageRoute) => void }>
           </div>
 
           <div className="p-7 rounded-2xl bg-brass-tint border-l-4 border-brass">
-            <h2 className="text-xl font-bold text-[#4A3A18] mb-4">Our boundaries, even for clients</h2>
-            <ul className="space-y-2.5 text-[13.5px] text-[#4A3A18]">
+            <h2 className="text-xl font-bold text-brass-ink mb-4">Our boundaries, even for clients</h2>
+            <ul className="space-y-2.5 text-[13.5px] text-brass-ink">
               {[
                 'We do not promote your share as an investment to your employees',
                 'We do not tell participants whether to buy, hold or sell anything',
@@ -414,7 +414,7 @@ export const OrganisationsPage: React.FC<{ onNavigate: (p: PageRoute) => void }>
           <button onClick={() => onNavigate('contact')} className="px-6 py-3.5 rounded-full bg-accent hover:bg-accent-strong text-white text-sm font-semibold transition-colors">
             Discuss a programme
           </button>
-          <button onClick={() => onNavigate('wellness')} className="px-6 py-3.5 rounded-full border border-rule hover:border-[#23262B] text-ink text-sm font-semibold transition-colors">
+          <button onClick={() => onNavigate('wellness')} className="px-6 py-3.5 rounded-full border border-rule hover:border-ink text-ink text-sm font-semibold transition-colors">
             See the wellness curriculum
           </button>
         </div>
@@ -452,9 +452,9 @@ export const CommunityPage: React.FC = () => {
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 space-y-10">
           {/* Rules */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            <div className="p-7 rounded-2xl bg-sage border-l-4 border-[#2E6B4F]">
+            <div className="p-7 rounded-2xl bg-sage border-l-4 border-sage-ink">
               <h2 className="text-[11px] font-bold text-sage-ink uppercase tracking-wide mb-4">Allowed and encouraged</h2>
-              <ul className="space-y-2.5 text-[13.5px] text-[#123f2e]">
+              <ul className="space-y-2.5 text-[13.5px] text-sage-ink">
                 {[
                   'Asking genuine beginner questions',
                   'Explaining a concept in plain English',
@@ -472,9 +472,9 @@ export const CommunityPage: React.FC = () => {
               </ul>
             </div>
 
-            <div className="p-7 rounded-2xl bg-rose border-l-4 border-[#6E2B38]">
+            <div className="p-7 rounded-2xl bg-rose border-l-4 border-rose-ink">
               <h2 className="text-[11px] font-bold text-burgundy uppercase tracking-wide mb-4">Prohibited, and will be removed</h2>
-              <ul className="space-y-2.5 text-[13.5px] text-[#4A1B25]">
+              <ul className="space-y-2.5 text-[13.5px] text-rose-ink">
                 {[
                   'Market manipulation of any kind',
                   'Pump-and-dump promotion',
@@ -553,7 +553,7 @@ export const CommunityPage: React.FC = () => {
                 onChange={(e) => setAgreed(e.target.checked)}
                 className="mt-1 accent-[var(--ow-accent)]"
               />
-              <span className="text-[13px] text-white/85 leading-relaxed">
+              <span className="text-[13px] text-ink-soft leading-relaxed">
                 I understand that this community exists for education only. I will not post tips,
                 guaranteed-return claims, promotions, or anything urging another person to buy or sell a
                 specific investment.
@@ -593,15 +593,15 @@ export const ContactPage: React.FC = () => {
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-7">
             {sent ? (
-              <div className="p-8 rounded-2xl bg-sage border-l-4 border-[#2E6B4F] text-center">
+              <div className="p-8 rounded-2xl bg-sage border-l-4 border-sage-ink text-center">
                 <CheckCircle2 className="w-12 h-12 text-sage-ink mx-auto mb-4" aria-hidden="true" />
-                <h2 className="text-2xl font-bold text-[#123f2e]">Message received</h2>
-                <p className="text-[14px] text-[#123f2e] mt-3 leading-relaxed max-w-md mx-auto">
+                <h2 className="text-2xl font-bold text-sage-ink">Message received</h2>
+                <p className="text-[14px] text-sage-ink mt-3 leading-relaxed max-w-md mx-auto">
                   Thank you. This is a demonstration build, so no message has actually been transmitted.
                   In the live platform this would reach the academy team and you would receive an
                   acknowledgement.
                 </p>
-                <button onClick={() => { setSent(false); setForm({ name: '', email: '', topic: 'General question', message: '' }); }} className="mt-5 px-5 py-2.5 rounded-full bg-ink text-white text-[13px] font-semibold on-dark">
+                <button onClick={() => { setSent(false); setForm({ name: '', email: '', topic: 'General question', message: '' }); }} className="mt-5 px-5 py-2.5 rounded-full bg-oxford text-white text-[13px] font-semibold on-dark">
                   Write another message
                 </button>
               </div>
@@ -616,7 +616,7 @@ export const ContactPage: React.FC = () => {
                     <input
                       id="ow-c-name" type="text" required value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-rule focus:border-accent focus:outline-none text-[14px]"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-rule focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/45 focus-visible:ring-offset-1 text-[14px]"
                     />
                   </div>
                   <div>
@@ -624,7 +624,7 @@ export const ContactPage: React.FC = () => {
                     <input
                       id="ow-c-email" type="email" required value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-rule focus:border-accent focus:outline-none text-[14px]"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-rule focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/45 focus-visible:ring-offset-1 text-[14px]"
                     />
                   </div>
                 </div>
@@ -634,7 +634,7 @@ export const ContactPage: React.FC = () => {
                   <select
                     id="ow-c-topic" value={form.topic}
                     onChange={(e) => setForm({ ...form, topic: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-rule focus:border-accent focus:outline-none text-[14px] bg-surface"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-rule focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/45 focus-visible:ring-offset-1 text-[14px] bg-surface"
                   >
                     <option>General question</option>
                     <option>Report an error in a lesson or a calculation</option>
@@ -652,7 +652,7 @@ export const ContactPage: React.FC = () => {
                   <textarea
                     id="ow-c-msg" required rows={5} value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-rule focus:border-accent focus:outline-none text-[14px]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-rule focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/45 focus-visible:ring-offset-1 text-[14px]"
                   />
                 </div>
 
@@ -675,14 +675,14 @@ export const ContactPage: React.FC = () => {
               <div className="space-y-3 text-[13px]">
                 <div className="p-3.5 rounded-xl bg-sage">
                   <p className="font-bold text-sage-ink mb-1">We can help with</p>
-                  <p className="text-[#123f2e] leading-relaxed">
+                  <p className="text-sage-ink leading-relaxed">
                     Explaining a concept, correcting an error in a lesson, clarifying a calculation,
                     discussing institutional programmes, accessibility problems, and privacy requests.
                   </p>
                 </div>
                 <div className="p-3.5 rounded-xl bg-rose">
                   <p className="font-bold text-burgundy mb-1">We cannot help with</p>
-                  <p className="text-[#4A1B25] leading-relaxed">
+                  <p className="text-rose-ink leading-relaxed">
                     Telling you what to buy or sell, reviewing your personal portfolio, giving tax advice,
                     or recommending a financial product or provider. For those, consult an appropriately
                     qualified and authorised professional.
@@ -711,7 +711,7 @@ export const ContactPage: React.FC = () => {
               <h2 className="text-[13px] font-bold text-brass-ink uppercase tracking-wide mb-2">
                 Suspected investment fraud
               </h2>
-              <p className="text-[12.5px] text-[#4A3A18] leading-relaxed">
+              <p className="text-[12.5px] text-brass-ink leading-relaxed">
                 If you believe you have been targeted by an investment scam, contact your bank
                 immediately, then report it to the relevant South African authorities. Do not send further
                 money, and do not rely on the promoter to return your funds. Keep every message, receipt
@@ -882,7 +882,7 @@ export const LegalPage: React.FC = () => {
                   <button
                     onClick={() => setOpen(isOpen ? '' : s.id)}
                     aria-expanded={isOpen}
-                    className="w-full flex items-center justify-between gap-4 p-5 text-left hover:bg-[#FAF7EF] transition-colors"
+                    className="w-full flex items-center justify-between gap-4 p-5 text-left hover:bg-subtle transition-colors"
                   >
                     <span className="flex items-center gap-3">
                       <Icon className="w-5 h-5 text-accent-strong shrink-0" aria-hidden="true" />
@@ -905,8 +905,8 @@ export const LegalPage: React.FC = () => {
           </div>
 
           <div className="mt-8 p-6 rounded-2xl bg-brass-tint border-l-4 border-brass">
-            <h2 className="text-lg font-bold text-[#4A3A18] mb-2.5">Pre-launch review requirement</h2>
-            <p className="text-[13.5px] text-[#4A3A18] leading-relaxed">
+            <h2 className="text-lg font-bold text-brass-ink mb-2.5">Pre-launch review requirement</h2>
+            <p className="text-[13.5px] text-brass-ink leading-relaxed">
               Before public launch, the precise services and features offered by OwnWise Academy must be
               reviewed by appropriately qualified South African legal, financial services, tax, privacy
               and information security professionals. This platform is presented as an educational
@@ -916,8 +916,8 @@ export const LegalPage: React.FC = () => {
           </div>
 
           <p className="mt-8 text-[11.5px] text-faint leading-relaxed">
-            Document version 1.4.0. Published 12 January 2026. Last reviewed 4 October 2026. Next
-            scheduled review 4 April 2027. Jurisdiction: South Africa.
+            Document version 1.5.0. Published 12 January 2026. Last reviewed 4 December 2026. Next
+            scheduled review 4 June 2027. Jurisdiction: South Africa.
           </p>
         </div>
       </section>
@@ -949,7 +949,7 @@ export const DashboardPage: React.FC<{ onNavigate: (p: PageRoute) => void }> = (
             <button onClick={() => onNavigate('start-here')} className="px-5 py-3 rounded-full bg-accent hover:bg-accent-strong text-white text-sm font-semibold transition-colors">
               Start Lesson 1 instead
             </button>
-            <button onClick={() => onNavigate('learning-paths')} className="px-5 py-3 rounded-full border border-rule hover:border-[#23262B] text-ink text-sm font-semibold transition-colors">
+            <button onClick={() => onNavigate('learning-paths')} className="px-5 py-3 rounded-full border border-rule hover:border-ink text-ink text-sm font-semibold transition-colors">
               See the learning paths
             </button>
           </div>

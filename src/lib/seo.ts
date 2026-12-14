@@ -602,9 +602,11 @@ export function applySeo(route: PageRoute, lesson?: Lesson) {
   set('meta[property="og:url"]', 'content', canonical);
   set('meta[property="og:type"]', 'content', meta.type ?? (lesson ? 'article' : 'website'));
   set('meta[property="og:locale"]', 'content', 'en_ZA');
-  set('meta[property="og:image"]', 'content', `${SITE}/images/library-hero.jpg`);
+  set('meta[property="og:image"]', 'content', `${SITE}${lesson ? '/images/archive-desk-800.jpg' : '/images/library-hero-1280.jpg'}`);
+  set('meta[property="og:image:width"]', 'content', lesson ? '800' : '1280');
+  set('meta[property="og:image:height"]', 'content', lesson ? '533' : '853');
   set('meta[property="og:image:alt"]', 'content', 'OwnWise Academy South African investor education library');
-  set('meta[name="twitter:image"]', 'content', `${SITE}/images/library-hero.jpg`);
+  set('meta[name="twitter:image"]', 'content', `${SITE}${lesson ? '/images/archive-desk-800.jpg' : '/images/library-hero-1280.jpg'}`);
   set('meta[name="twitter:image:alt"]', 'content', 'OwnWise Academy South African investor education library');
   set('meta[name="twitter:title"]', 'content', title);
   set('meta[name="twitter:description"]', 'content', description);
@@ -618,6 +620,13 @@ export function applySeo(route: PageRoute, lesson?: Lesson) {
     document.head.appendChild(ld);
   }
   ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': buildJsonLd(route, lesson) });
+
+  // The static head carries one graph for the homepage. Without removing it, a
+  // reader who navigates to a lesson is served two conflicting graphs: the
+  // homepage FAQ set and the lesson's LearningResource.
+  if (route !== 'home' || lesson) {
+    document.querySelectorAll('script[type="application/ld+json"]:not(#ow-jsonld)').forEach((node) => node.remove());
+  }
 }
 
 /** All lesson URLs for the sitemap and site index. */

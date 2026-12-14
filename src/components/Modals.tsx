@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import {
   X,
   Search,
@@ -12,6 +12,7 @@ import {
   FileSpreadsheet,
 } from 'lucide-react';
 import { PageRoute, Lesson } from '../types';
+import { lockScroll, unlockScroll } from '../lib/theme';
 import { OwnWiseLogo } from './Logo';
 import { SCHOOLS, LEVELS } from '../data/curriculum';
 import { LESSONS, FIRST_SHARE_STEPS } from '../data/lessons';
@@ -36,7 +37,7 @@ const PAGE_INDEX: { route: PageRoute; title: string; sub: string; type: string }
   { route: 'courses', title: 'Course Catalogue', sub: 'Seventeen courses with module structures and topic lists', type: 'Catalogue' },
   { route: 'reference', title: 'Reference Desk', sub: 'Consult definitions, arithmetic and market study', type: 'Reference' },
   { route: 'glossary', title: 'Investment Dictionary', sub: 'Plain-English definitions with examples and formulas', type: 'Reference' },
-  { route: 'calculators', title: 'Calculators', sub: 'Nineteen educational calculators with assumptions shown', type: 'Reference' },
+  { route: 'calculators', title: 'Calculators', sub: `${CALCULATORS.length} educational calculators with assumptions shown`, type: 'Reference' },
   { route: 'terminal', title: 'Market Terminal', sub: 'A screener and journal on fictional instruments', type: 'Reference' },
   { route: 'practice', title: 'Paper Trading', sub: 'R100 000 of virtual money and a mandatory rationale', type: 'Practice' },
   { route: 'portfolio-lab', title: 'Portfolio Lab', sub: 'Build a hypothetical allocation and inspect the exposure', type: 'Practice' },
@@ -65,31 +66,108 @@ interface SearchProps {
   onClose: () => void;
   onNavigate: (p: PageRoute) => void;
   onOpenLesson: (l: Lesson) => void;
+  /**
+   * The control that opened the dialog. Safari does not focus a button when it
+   * is clicked, so `document.activeElement` can be the body; passing the trigger
+   * explicitly guarantees focus returns somewhere useful.
+   */
+  trigger?: HTMLElement | null;
 }
 
-export const SearchModal: React.FC<SearchProps> = ({ isOpen, onClose, onNavigate, onOpenLesson }) => {
+/**
+ * Search over the whole collection, with three behaviours that matter as much
+ * as the matching itself:
+ *
+ *   1. Every word typed must match somewhere, not just one of them, so
+ *      "share dividend" does not return every lesson that mentions "share".
+ *   2. A word may be one character out, because readers type quickly.
+ *   3. Results are announced to screen readers and the count is visible, so a
+ *      reader who cannot see the list still knows whether typing did anything.
+ */
+const searchableText = (l: Lesson) =>
+  `${l.title} ${l.summary} ${l.objectives.join(' ')} ${l.blocks.map((b) => `${b.title} ${(b.body ?? []).join(' ')} ${(b.bullets ?? []).join(' ')}`).join(' ')}`;
+
+const matchesWord = (haystack: string, word: string) => {
+  const text = haystack.toLowerCase();
+  if (text.includes(word)) return true;
+  if (word.length < 4) return false;
+  // Allow one edit: a dropped or wrong character near the start of the word.
+  return text.includes(word.slice(0, -1)) || text.includes(word.slice(1));
+};
+
+const matchesQuery = (haystack: string, words: string[]) => words.every((word) => matchesWord(haystack, word));
+
+export const SearchModal: React.FC<SearchProps> = ({ isOpen, onClose, onNavigate, onOpenLesson, trigger }) => {
   const [q, setQ] = useState('');
+  const panelRef = useRef<HTMLDivElement | null>(null);
+  const inputRef = useRef<HTMLInputElement | null>(null);
+  const restoreFocusRef = useRef<HTMLElement | null>(null);
 
   const results = useMemo(() => {
-    const t = q.trim().toLowerCase();
-    if (!t) {
-      return { pages: PAGE_INDEX.slice(0, 5), lessons: LESSONS, glossary: [], faqs: [], calcs: [], schools: [] };
+    const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    if (!words.length) {
+      return { pages: PAGE_INDEX.slice(0, 5), lessons: LESSONS.slice(0, 4), glossary: [], faqs: [], calcs: [], schools: [] };
     }
-    // simple typo tolerance: allow one character difference on tokens
-    const loose = (s: string) => s.toLowerCase().includes(t) || t.length > 3 && s.toLowerCase().slice(0, t.length + 1).includes(t.slice(0, -1));
     return {
-      pages: PAGE_INDEX.filter((p) => loose(p.title) || loose(p.sub)),
-      lessons: LESSONS.filter((l) => loose(l.title) || loose(l.summary) || l.blocks.some((b) => loose(b.title))),
-      glossary: GLOSSARY_ALL.filter((g) => loose(g.term) || loose(g.simple)).slice(0, 8),
-      faqs: FAQS_ALL.filter((f) => loose(f.question) || loose(f.answer)).slice(0, 5),
-      calcs: CALCULATORS.filter((c) => loose(c.name) || loose(c.purpose)).slice(0, 5),
-      schools: SCHOOLS.filter((s) => loose(s.name) || s.topics.some((tp) => loose(tp))).slice(0, 5),
+      pages: PAGE_INDEX.filter((p) => matchesQuery(`${p.title} ${p.sub}`, words)),
+      lessons: LESSONS.filter((l) => matchesQuery(searchableText(l), words)),
+      glossary: GLOSSARY_ALL.filter((g) => matchesQuery(`${g.term} ${g.simple} ${g.detailed}`, words)).slice(0, 8),
+      faqs: FAQS_ALL.filter((f) => matchesQuery(`${f.question} ${f.answer}`, words)).slice(0, 5),
+      calcs: CALCULATORS.filter((c) => matchesQuery(`${c.name} ${c.purpose}`, words)).slice(0, 5),
+      schools: SCHOOLS.filter((s) => matchesQuery(`${s.name} ${s.tagline} ${s.topics.join(' ')}`, words)).slice(0, 5),
     };
   }, [q]);
+
+  const totalResults =
+    results.pages.length + results.lessons.length + results.glossary.length +
+    results.faqs.length + results.calcs.length + results.schools.length;
 
   useEffect(() => {
     if (!isOpen) setQ('');
   }, [isOpen]);
+
+  // Move focus in on open, keep Tab inside the dialog, and hand focus back to
+  // whatever opened it on close. Escape is handled here rather than globally.
+  useEffect(() => {
+    if (!isOpen) return;
+    const previous = document.activeElement as HTMLElement | null;
+    // Prefer the trigger the app recorded, then whatever held focus, then the
+    // document body. Safari does not focus a button on click, so the recorded
+    // trigger is the only reliable source there.
+    restoreFocusRef.current = trigger ?? (previous && previous !== document.body ? previous : null);
+    const timer = window.setTimeout(() => inputRef.current?.focus(), 30);
+
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        onClose();
+        return;
+      }
+      if (event.key !== 'Tab' || !panelRef.current) return;
+      const focusable = panelRef.current.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])'
+      );
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      } else if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      }
+    };
+
+    lockScroll();
+    document.addEventListener('keydown', onKey);
+    return () => {
+      window.clearTimeout(timer);
+      unlockScroll();
+      document.removeEventListener('keydown', onKey);
+      restoreFocusRef.current?.focus?.();
+    };
+  }, [isOpen, onClose, trigger]);
 
   if (!isOpen) return null;
 
@@ -114,7 +192,8 @@ export const SearchModal: React.FC<SearchProps> = ({ isOpen, onClose, onNavigate
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl bg-surface rounded-2xl shadow-2xl overflow-hidden animate-fade-in"
+        ref={panelRef}
+        className="w-full max-w-2xl bg-surface rounded-2xl border border-rule shadow-2xl overflow-hidden animate-fade-in"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-3 px-5 py-4 border-b border-rule">
@@ -122,19 +201,39 @@ export const SearchModal: React.FC<SearchProps> = ({ isOpen, onClose, onNavigate
           <label htmlFor="ow-search" className="sr-only">Search</label>
           <input
             id="ow-search"
+            ref={inputRef}
             type="search"
+            role="combobox"
+            aria-expanded={totalResults > 0}
+            aria-controls="ow-search-results"
+            aria-describedby="ow-search-count"
+            autoComplete="off"
             autoFocus
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Try: what is a share, market cap, rights offer, dividend, AGM, P/E, scam"
-            className="w-full bg-transparent text-sm sm:text-base text-ink placeholder:text-faint focus:outline-none"
+            className="w-full bg-transparent text-sm sm:text-base text-ink placeholder:text-faint focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/45 focus-visible:ring-offset-1"
           />
-          <button onClick={onClose} className="p-1.5 rounded-lg text-muted hover:bg-[#F2EDE1]" aria-label="Close search">
+          <button onClick={onClose} className="p-1.5 rounded-lg text-muted hover:bg-subtle" aria-label="Close search">
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="max-h-[64vh] overflow-y-auto p-5 space-y-6">
+        <div
+          id="ow-search-results"
+          className="max-h-[64vh] overflow-y-auto p-5 space-y-6"
+          aria-busy={false}
+        >
+          <p
+            id="ow-search-count"
+            role="status"
+            aria-live="polite"
+            className="font-mono-num text-[10.5px] uppercase tracking-[0.16em] text-faint"
+          >
+            {q.trim()
+              ? `${totalResults} result${totalResults === 1 ? '' : 's'} for "${q.trim()}"`
+              : `${LESSONS.length} written lessons and ${GLOSSARY_ALL.length} dictionary terms. Start typing to narrow.`}
+          </p>
           {empty && (
             <div className="py-10 text-center">
               <p className="text-sm text-muted">
@@ -156,7 +255,7 @@ export const SearchModal: React.FC<SearchProps> = ({ isOpen, onClose, onNavigate
               <button
                 key={p.route + p.title}
                 onClick={() => { onClose(); onNavigate(p.route); }}
-                className="w-full text-left px-3.5 py-2.5 rounded-lg hover:bg-[#F2EDE1] flex items-center justify-between group"
+                className="w-full text-left px-3.5 py-2.5 rounded-lg hover:bg-subtle flex items-center justify-between group"
               >
                 <span>
                   <span className="block text-sm font-medium text-ink group-hover:text-accent-strong">{p.title}</span>
@@ -172,7 +271,7 @@ export const SearchModal: React.FC<SearchProps> = ({ isOpen, onClose, onNavigate
               <button
                 key={l.id}
                 onClick={() => { onClose(); onOpenLesson(l); }}
-                className="w-full text-left px-3.5 py-2.5 rounded-lg hover:bg-[#F2EDE1] flex items-center justify-between group"
+                className="w-full text-left px-3.5 py-2.5 rounded-lg hover:bg-subtle flex items-center justify-between group"
               >
                 <span className="flex items-center gap-2.5 min-w-0">
                   <BookOpen className="w-4 h-4 text-accent shrink-0" aria-hidden="true" />
@@ -188,7 +287,7 @@ export const SearchModal: React.FC<SearchProps> = ({ isOpen, onClose, onNavigate
               <button
                 key={g.term}
                 onClick={() => { onClose(); onNavigate('glossary'); }}
-                className="w-full text-left px-3.5 py-2.5 rounded-lg hover:bg-[#F2EDE1]"
+                className="w-full text-left px-3.5 py-2.5 rounded-lg hover:bg-subtle"
               >
                 <span className="text-sm font-medium text-ink">{g.term}</span>
                 <span className="block text-xs text-muted mt-0.5">{g.simple}</span>
@@ -201,7 +300,7 @@ export const SearchModal: React.FC<SearchProps> = ({ isOpen, onClose, onNavigate
               <button
                 key={f.question}
                 onClick={() => { onClose(); onNavigate('help'); }}
-                className="w-full text-left px-3.5 py-2.5 rounded-lg hover:bg-[#F2EDE1]"
+                className="w-full text-left px-3.5 py-2.5 rounded-lg hover:bg-subtle"
               >
                 <span className="text-sm font-medium text-ink">{f.question}</span>
               </button>
@@ -213,7 +312,7 @@ export const SearchModal: React.FC<SearchProps> = ({ isOpen, onClose, onNavigate
               <button
                 key={c.id}
                 onClick={() => { onClose(); onNavigate('calculators'); }}
-                className="w-full text-left px-3.5 py-2.5 rounded-lg hover:bg-[#F2EDE1] flex items-center gap-2.5"
+                className="w-full text-left px-3.5 py-2.5 rounded-lg hover:bg-subtle flex items-center gap-2.5"
               >
                 <Calculator className="w-4 h-4 text-accent" aria-hidden="true" />
                 <span className="text-sm text-ink">{c.name}</span>
@@ -226,7 +325,7 @@ export const SearchModal: React.FC<SearchProps> = ({ isOpen, onClose, onNavigate
               <button
                 key={s.id}
                 onClick={() => { onClose(); onNavigate('courses'); }}
-                className="w-full text-left px-3.5 py-2.5 rounded-lg hover:bg-[#F2EDE1]"
+                className="w-full text-left px-3.5 py-2.5 rounded-lg hover:bg-subtle"
               >
                 <span className="text-sm font-medium text-ink">{s.name}</span>
                 <span className="block text-xs text-muted mt-0.5">{s.tagline}</span>
@@ -254,24 +353,24 @@ const EXPLAIN_MODES = [
 ] as const;
 
 const BLOCK_STYLE: Record<string, { bg: string; border: string; label: string; text: string }> = {
-  why: { bg: 'bg-slate-tint', border: 'border-l-[#31597F]', label: 'Why this matters', text: 'text-[#1E3A54]' },
-  eli10: { bg: 'bg-sage', border: 'border-l-[#2E6B4F]', label: 'Explain it like I am 10', text: 'text-[#123f2e]' },
+  why: { bg: 'bg-slate-tint', border: 'border-l-[#31597F]', label: 'Why this matters', text: 'text-slate-ink' },
+  eli10: { bg: 'bg-sage', border: 'border-l-[#2E6B4F]', label: 'Explain it like I am 10', text: 'text-sage-ink' },
   formal: { bg: 'bg-subtle', border: 'border-l-[#5C574C]', label: 'Formal definition', text: 'text-ink-soft' },
   detail: { bg: '', border: 'border-l-[#D8D5CB]', label: 'Detailed explanation', text: 'text-ink-soft' },
-  context: { bg: 'bg-brass-tint', border: 'border-l-[#C2A05A]', label: 'South African context', text: 'text-[#4A3A18]' },
-  example: { bg: 'bg-sage', border: 'border-l-accent', label: 'Example', text: 'text-[#123f2e]' },
-  calculation: { bg: 'bg-ink', border: 'border-l-accent', label: 'Step-by-step calculation', text: 'text-white' },
-  visual: { bg: 'bg-[#F2EDE1]', border: 'border-l-[#5C574C]', label: 'Visual illustration', text: 'text-ink-soft' },
-  pros: { bg: 'bg-sage', border: 'border-l-[#2E6B4F]', label: 'Advantages', text: 'text-[#123f2e]' },
-  cons: { bg: 'bg-rose', border: 'border-l-[#6E2B38]', label: 'Disadvantages', text: 'text-[#4A1B25]' },
-  risks: { bg: 'bg-rose', border: 'border-l-[#6E2B38]', label: 'Risks', text: 'text-[#4A1B25]' },
-  misconceptions: { bg: 'bg-brass-tint', border: 'border-l-[#C2A05A]', label: 'Common misconceptions', text: 'text-[#4A3A18]' },
-  mistakes: { bg: 'bg-brass-tint', border: 'border-l-[#C2A05A]', label: 'Common beginner mistakes', text: 'text-[#4A3A18]' },
-  warnings: { bg: 'bg-rose', border: 'border-l-[#6E2B38]', label: 'Warning signs', text: 'text-[#4A1B25]' },
-  questions: { bg: 'bg-slate-tint', border: 'border-l-[#31597F]', label: 'Questions to ask', text: 'text-[#1E3A54]' },
-  exercise: { bg: 'bg-[#F2EDE1]', border: 'border-l-[#5C574C]', label: 'Practical exercise', text: 'text-ink-soft' },
-  scenario: { bg: 'bg-[#F2EDE1]', border: 'border-l-[#C2A05A]', label: 'Scenario', text: 'text-ink-soft' },
-  takeaways: { bg: 'bg-ink', border: 'border-l-accent', label: 'Key takeaways', text: 'text-white' },
+  context: { bg: 'bg-brass-tint', border: 'border-l-[#C2A05A]', label: 'South African context', text: 'text-brass-ink dark:text-brass-light' },
+  example: { bg: 'bg-sage', border: 'border-l-accent', label: 'Example', text: 'text-sage-ink' },
+  calculation: { bg: 'bg-oxford', border: 'border-l-brass', label: 'Step-by-step calculation', text: 'text-paper' },
+  visual: { bg: 'bg-subtle', border: 'border-l-[#5C574C]', label: 'Visual illustration', text: 'text-ink-soft' },
+  pros: { bg: 'bg-sage', border: 'border-l-[#2E6B4F]', label: 'Advantages', text: 'text-sage-ink' },
+  cons: { bg: 'bg-rose', border: 'border-l-[#6E2B38]', label: 'Disadvantages', text: 'text-rose-ink' },
+  risks: { bg: 'bg-rose', border: 'border-l-[#6E2B38]', label: 'Risks', text: 'text-rose-ink' },
+  misconceptions: { bg: 'bg-brass-tint', border: 'border-l-[#C2A05A]', label: 'Common misconceptions', text: 'text-brass-ink dark:text-brass-light' },
+  mistakes: { bg: 'bg-brass-tint', border: 'border-l-[#C2A05A]', label: 'Common beginner mistakes', text: 'text-brass-ink dark:text-brass-light' },
+  warnings: { bg: 'bg-rose', border: 'border-l-[#6E2B38]', label: 'Warning signs', text: 'text-rose-ink' },
+  questions: { bg: 'bg-slate-tint', border: 'border-l-[#31597F]', label: 'Questions to ask', text: 'text-slate-ink' },
+  exercise: { bg: 'bg-subtle', border: 'border-l-[#5C574C]', label: 'Practical exercise', text: 'text-ink-soft' },
+  scenario: { bg: 'bg-subtle', border: 'border-l-[#C2A05A]', label: 'Scenario', text: 'text-ink-soft' },
+  takeaways: { bg: 'bg-oxford', border: 'border-l-brass', label: 'Key takeaways', text: 'text-paper' },
 };
 
 export const LessonReader: React.FC<{
@@ -282,6 +381,50 @@ export const LessonReader: React.FC<{
   const [explainMode, setExplainMode] = useState<string>('detailed');
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
+  const panelRef = useRef<HTMLDivElement | null>(null);
+  const closeRef = useRef<HTMLButtonElement | null>(null);
+  const restoreFocusRef = useRef<HTMLElement | null>(null);
+  const isOpen = Boolean(lesson);
+
+  // A dialog that traps focus, closes on Escape and returns the reader to the
+  // control they came from. Without this, keyboard users are left behind in
+  // the page underneath the overlay.
+  useEffect(() => {
+    if (!isOpen) return;
+    restoreFocusRef.current = document.activeElement as HTMLElement | null;
+    const timer = window.setTimeout(() => closeRef.current?.focus(), 30);
+
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        onClose();
+        return;
+      }
+      if (event.key !== 'Tab' || !panelRef.current) return;
+      const focusable = panelRef.current.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])'
+      );
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      } else if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      }
+    };
+
+    lockScroll();
+    document.addEventListener('keydown', onKey);
+    return () => {
+      window.clearTimeout(timer);
+      unlockScroll();
+      document.removeEventListener('keydown', onKey);
+      restoreFocusRef.current?.focus?.();
+    };
+  }, [isOpen, onClose]);
 
   if (!lesson) return null;
 
@@ -307,10 +450,11 @@ export const LessonReader: React.FC<{
       onClick={onClose}
     >
       <div
+        ref={panelRef}
         className="min-h-full flex items-start justify-center p-3 sm:p-6"
         onClick={(e) => e.stopPropagation()}
       >
-        <article className="w-full max-w-3xl bg-surface rounded-2xl shadow-2xl overflow-hidden animate-fade-in my-4">
+        <article className="w-full max-w-3xl bg-surface rounded-2xl border border-rule shadow-2xl overflow-hidden animate-fade-in my-4">
           {/* Reader header */}
           <div className="sticky top-0 z-10 bg-oxford text-white px-5 sm:px-8 py-4 on-dark">
             <div className="flex items-center justify-between gap-4">
@@ -321,6 +465,7 @@ export const LessonReader: React.FC<{
                 </span>
               </div>
               <button
+                ref={closeRef}
                 onClick={onClose}
                 className="p-1.5 rounded-full bg-surface/10 hover:bg-surface/20 shrink-0"
                 aria-label="Close lesson"
@@ -370,9 +515,9 @@ export const LessonReader: React.FC<{
             </header>
 
             {/* Objectives */}
-            <section className="mb-8 p-5 rounded-xl bg-slate-tint border-l-4 border-[#31597F]">
-              <h2 className="text-sm font-bold text-[#1E3A54] mb-2.5">By the end of this lesson you will be able to</h2>
-              <ul className="space-y-1.5 text-sm text-[#1E3A54]">
+            <section className="mb-8 p-5 rounded-xl bg-slate-tint border-l-4 border-slate-ink">
+              <h2 className="text-sm font-bold text-slate-ink mb-2.5">By the end of this lesson you will be able to</h2>
+              <ul className="space-y-1.5 text-sm text-slate-ink">
                 {lesson.objectives.map((o) => (
                   <li key={o} className="flex items-start gap-2">
                     <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
@@ -397,7 +542,7 @@ export const LessonReader: React.FC<{
                     </h2>
 
                     {b.body?.map((p, j) => (
-                      <p key={j} className={`mb-3 last:mb-0 text-[15px] leading-relaxed ${isDark ? 'text-white/85' : 'text-ink-soft'}`}>
+                      <p key={j} className={`mb-3 last:mb-0 text-[15px] leading-relaxed ${isDark ? 'text-paper/85' : 'text-ink-soft'}`}>
                         {p}
                       </p>
                     ))}
@@ -405,7 +550,7 @@ export const LessonReader: React.FC<{
                     {b.formula && (
                       <div
                         className={`mt-4 p-4 rounded-lg font-mono-num text-[13.5px] overflow-x-auto ${
-                          isDark ? 'bg-oxford-deep/40 text-brass' : 'bg-ink text-brass'
+                          'bg-oxford-deep/60 text-brass-light'
                         } on-dark`}
                       >
                         {b.formula}
@@ -413,10 +558,10 @@ export const LessonReader: React.FC<{
                     )}
 
                     {b.steps && (
-                      <ol className={`mt-4 space-y-2 ${isDark ? 'text-white/85' : 'text-ink-soft'}`}>
+                      <ol className={`mt-4 space-y-2 ${isDark ? 'text-ink-soft' : 'text-ink-soft'}`}>
                         {b.steps.map((s, j) => (
                           <li key={j} className="flex items-start gap-2.5 text-[14.5px]">
-                            <span className="font-mono-num text-[11px] mt-1 w-5 h-5 rounded-full flex items-center justify-center shrink-0 bg-accent text-white">
+                            <span className="font-mono-num text-[11px] mt-1 w-5 h-5 rounded-full flex items-center justify-center shrink-0 bg-accent text-oxford-deep">
                               {j + 1}
                             </span>
                             <span className="leading-relaxed">{s}</span>
@@ -426,7 +571,7 @@ export const LessonReader: React.FC<{
                     )}
 
                     {b.bullets && (
-                      <ul className={`space-y-2 ${isDark ? 'text-white/85' : 'text-ink-soft'}`}>
+                      <ul className={`space-y-2 ${isDark ? 'text-ink-soft' : 'text-ink-soft'}`}>
                         {b.bullets.map((bl, j) => (
                           <li key={j} className="flex items-start gap-2.5 text-[14.5px]">
                             <span className="text-accent font-bold mt-0.5 shrink-0" aria-hidden="true">&#9656;</span>
@@ -465,7 +610,7 @@ export const LessonReader: React.FC<{
                               aria-pressed={isChosen}
                               className={`w-full text-left px-4 py-2.5 rounded-lg border text-sm transition-all ${
                                 shown && isCorrect
-                                  ? 'bg-sage border-[#2E6B4F] text-[#123f2e] font-semibold'
+                                  ? 'bg-sage border-sage-ink text-sage-ink font-semibold'
                                   : isChosen
                                   ? 'bg-surface border-accent text-ink'
                                   : 'bg-surface border-rule text-ink-soft hover:border-accent'
@@ -484,7 +629,7 @@ export const LessonReader: React.FC<{
                       {chosen !== undefined && chosen >= 0 && !shown && (
                         <button
                           onClick={() => setRevealed({ ...revealed, [qq.id]: true })}
-                          className="mt-3.5 px-5 py-2 rounded-full bg-ink text-white text-xs font-semibold on-dark"
+                          className="mt-3.5 inline-flex items-center px-5 py-2 rounded-full bg-accent text-oxford-deep text-xs font-semibold"
                         >
                           Check my answer
                         </button>
@@ -492,18 +637,18 @@ export const LessonReader: React.FC<{
 
                       {shown && (
                         <div className="mt-4 space-y-3 animate-fade-in">
-                          <div className="p-4 rounded-lg bg-sage border-l-4 border-[#2E6B4F]">
+                          <div className="p-4 rounded-lg bg-sage border-l-4 border-sage-ink">
                             <p className="text-xs font-bold text-sage-ink uppercase tracking-wide mb-1.5">
                               Why this is correct
                             </p>
-                            <p className="text-sm text-[#123f2e] leading-relaxed">{qq.whyCorrect}</p>
+                            <p className="text-sm text-sage-ink leading-relaxed">{qq.whyCorrect}</p>
                           </div>
                           {qq.whyOthersWrong.map((w, wi) => (
-                            <div key={wi} className="p-4 rounded-lg bg-rose border-l-4 border-[#6E2B38]">
+                            <div key={wi} className="p-4 rounded-lg bg-rose border-l-4 border-rose-ink">
                               <p className="text-xs font-bold text-burgundy uppercase tracking-wide mb-1.5">
                                 Why this option is wrong
                               </p>
-                              <p className="text-sm text-[#4A1B25] leading-relaxed">
+                              <p className="text-sm text-rose-ink leading-relaxed">
                                 <strong>{qq.options[wi]}:</strong> {w}
                               </p>
                             </div>
@@ -523,7 +668,7 @@ export const LessonReader: React.FC<{
             </section>
 
             {/* Worksheet */}
-            <section className="mt-8 p-5 rounded-xl bg-[#F2EDE1] border border-rule">
+            <section className="mt-8 p-5 rounded-xl bg-subtle border border-rule">
               <h2 className="text-sm font-bold text-ink mb-2.5 flex items-center gap-2">
                 <FileSpreadsheet className="w-4 h-4 text-accent-strong" aria-hidden="true" />
                 {lesson.worksheet.title}
@@ -567,7 +712,7 @@ export const LessonReader: React.FC<{
                 ))}
                 <button
                   onClick={() => onNavigate('calculators')}
-                  className="px-3.5 py-2 rounded-full bg-ink text-white text-xs font-semibold hover:bg-accent transition-colors inline-flex items-center gap-1.5 on-dark"
+                  className="px-3.5 py-2 rounded-full bg-accent text-oxford-deep text-xs font-semibold hover:bg-accent-strong transition-colors inline-flex items-center gap-1.5"
                 >
                   Try a calculator <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
@@ -624,12 +769,12 @@ export const AssessmentModal: React.FC<{
             </p>
             <h2 className="text-2xl font-bold text-ink">Find your starting level</h2>
           </div>
-          <button onClick={onClose} className="p-1.5 rounded-lg text-muted hover:bg-[#F2EDE1]" aria-label="Close assessment">
+          <button onClick={onClose} className="p-1.5 rounded-lg text-muted hover:bg-subtle" aria-label="Close assessment">
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <p className="text-xs text-muted bg-[#F2EDE1] rounded-lg p-3 mb-6 leading-relaxed">
+        <p className="text-xs text-muted bg-subtle rounded-lg p-3 mb-6 leading-relaxed">
           We ask only about your knowledge and preferences. We never ask for your income, debt, tax
           number, identity number, bank details or investment account information. This recommends a
           learning path, never investments.
@@ -641,7 +786,7 @@ export const AssessmentModal: React.FC<{
               {questions.map((_, i) => (
                 <span
                   key={i}
-                  className={`h-1.5 flex-1 rounded-full ${i <= step ? 'bg-accent' : 'bg-[#E7E0D2]'}`}
+                  className={`h-1.5 flex-1 rounded-full ${i <= step ? 'bg-accent' : 'bg-rule'}`}
                   aria-hidden="true"
                 />
               ))}
@@ -765,7 +910,7 @@ export const CookieConsent: React.FC = () => {
             </button>
             <button
               onClick={() => decide('all')}
-              className="px-5 py-2.5 rounded-full bg-accent hover:bg-accent-strong text-white text-[13px] font-semibold transition-colors"
+              className="px-5 py-2.5 rounded-full bg-accent hover:bg-accent-strong text-oxford-deep text-[13px] font-semibold transition-colors"
             >
               Accept all
             </button>
@@ -782,7 +927,7 @@ export const CookieConsent: React.FC = () => {
 export const Toast: React.FC<{ message: string | null }> = ({ message }) => {
   if (!message) return null;
   return (
-    <div className="fixed bottom-24 right-6 z-[75] bg-ink text-white border-l-4 border-accent px-5 py-3.5 rounded-xl shadow-2xl flex items-center gap-3 text-sm animate-fade-in max-w-xs on-dark" role="status">
+    <div className="fixed bottom-24 right-6 z-[75] border-l-4 border-brass bg-oxford px-5 py-3.5 text-paper rounded-xl shadow-2xl flex items-center gap-3 text-sm animate-fade-in max-w-xs on-dark" role="status">
       <CheckCircle2 className="w-5 h-5 text-accent shrink-0" aria-hidden="true" />
       <span>{message}</span>
     </div>
@@ -824,7 +969,7 @@ export const FirstShareModal: React.FC<{
                   aria-expanded={openStep === s.step}
                   className="w-full flex items-center gap-3 p-4 text-left hover:bg-subtle transition-colors"
                 >
-                  <span className="w-7 h-7 rounded-full bg-ink text-white font-mono-num text-xs flex items-center justify-center shrink-0 on-dark">
+                  <span className="w-7 h-7 rounded-full bg-oxford text-paper font-mono-num text-xs flex items-center justify-center shrink-0">
                     {s.step}
                   </span>
                   <span className="font-semibold text-ink text-[15px] flex-1">{s.title}</span>
@@ -848,7 +993,7 @@ export const FirstShareModal: React.FC<{
             <div className="pt-3 flex flex-wrap gap-2">
               <button
                 onClick={() => { onClose(); onNavigate('calculators'); }}
-                className="px-4 py-2.5 rounded-full bg-ink text-white text-xs font-semibold hover:bg-accent transition-colors on-dark"
+                className="px-4 py-2.5 rounded-full bg-accent text-oxford-deep text-xs font-semibold hover:bg-accent-strong transition-colors"
               >
                 Open the Budget Calculator
               </button>

@@ -11,7 +11,7 @@
 | Lessons declared | 1,186 | Only 5 were written in full | 30 full lessons authored, covering every school |
 | Written lessons | 5 | 11 schools had no written lesson at all | Now 30 full lessons across every school |
 | Lesson depth | 7,092 words | Most schools had no teachable prose | Added objectives, explanations, worked calculations, risks, misconceptions and quizzes |
-| Glossary | 36 entries | Far short of the coverage the curriculum implies | Now 107 entries with example, formula, why it matters and common mistake |
+| Glossary | 36 entries | Far short of the coverage the curriculum implies | Now 121 published entries (131 declarations, 10 merged duplicates) |
 | FAQs | 12 | Too few search-intent questions | Now 69, written as the questions readers actually type |
 | Case studies | 5 | Adequate for launch | Retained, each with fact and illustration separated |
 | Lesson URLs | 0 | Lessons lived only in a modal, so search engines could not index them | Every lesson now has a canonical URL and a standalone page |
@@ -86,12 +86,29 @@ The downloads library at `/downloads/` generates six documents entirely in the b
 
 1. Complete curriculum, including every wing, shelf, module and topic list.
 2. Worksheet pack with all thirty printable worksheets.
-3. Investment dictionary with all 107 entries and formulas.
+3. Investment dictionary with every published entry and its formulas.
 4. Formula sheet with every calculator formula and its assumptions.
-5. Questions and answers handbook with all 69 FAQs.
+5. Questions and answers handbook with every published FAQ.
 6. Archive casebook with every case study and its disclaimers.
 
 Every written lesson also carries download (Markdown), plain text, print or PDF, share and citation actions. Files are generated locally with no account, no email and no upload. Printing uses a dedicated print stylesheet with pagination guards.
+
+## 4(quater). December 2026 integrity and coverage revision
+
+A second audit pass looked for contradictions rather than gaps, on the principle that a
+library which miscounts its own holdings cannot be trusted with anything else.
+
+| Finding | Evidence | Resolution |
+|---|---|---|
+| Glossary repeated itself | 107 declarations but only 97 distinct terms: ten pairs such as `AGM` and `AGM (Annual General Meeting)` | Duplicates merged, retaining the fuller entry. `uniqueGlossary()` makes the guarantee explicit and CI asserts it |
+| Four questions were asked twice | Duplicate FAQs across the two answer batches | `uniqueFaqs()` keeps the first answer |
+| One formula carried the wrong sign | The HEPS entry described an impairment as adding to earnings | Corrected to show the non-cash charge being added back, with an arithmetically consistent example |
+| The reference desk promised 19 calculators | 18 calculators existed, and the copy had drifted from the data | 2 new tools added (savings goal, debt payoff), and the engine now has a case for all 20. CI fails if a declared calculator has no calculation, or if copy spells out a count |
+| Counts were typed by hand | "Nineteen tools", "107", and similar appeared in several components | Counts are now derived from the data at render time. CI fails on any spelled-out count |
+| Glossary was thin on statement literacy and fund costs | Common terms such as revenue, working capital and goodwill were missing, and the existing entries were otherwise sound | 25 entries added, each cross-linked to a written lesson; the existing entries were reviewed and left unchanged |
+
+Current holdings: **121 glossary terms, 65 questions, 30 written lessons and 20 calculator
+specifications**, all counted at runtime rather than typed.
 
 ## 5. Remaining backlog
 

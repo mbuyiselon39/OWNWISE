@@ -60,8 +60,38 @@ jobs:
           if (html.includes('/src/main.tsx')) throw new Error('Uncompiled development entry point found in production HTML.');
           console.log('Verified application entry, stylesheet, and readable homepage fallback.');
           NODE
-      - name: Verify route, lesson, image and publishing coverage
+      - name: Verify route, lesson, image, calculator and publishing coverage
         run: node scripts/verify-site.mjs
+
+      - name: Verify every route and calculator at runtime
+        run: node scripts/smoke-test.mjs
+
+      - name: Execute the built bundle in a DOM
+        run: node scripts/dom-check.mjs
+
+      # The variant manifest is already checked by scripts/verify-site.mjs against
+      # Plate.tsx, so this step only asserts that the files exist in the build.
+      - name: Verify responsive image variants are published
+        run: |
+          for plate in library-hero archive-desk reading-room engraving; do
+            test -f "dist/images/$plate.jpg" || { echo "Missing source plate: $plate.jpg"; exit 1; }
+          done
+          test -f dist/images/library-hero-640.webp
+          test -f dist/images/library-hero-960.webp
+          test -f dist/images/library-hero-1280.webp
+          test -f dist/images/library-hero-1600.webp
+          test -f dist/images/archive-desk-1200.webp
+          test -f dist/images/reading-room-880.webp
+          test -f dist/images/engraving-1200.webp
+          echo "Responsive plate variants are published."
+
+      - name: Verify night reading surface is wired end to end
+        run: |
+          grep -q "localStorage.getItem('ow-theme')" dist/index.html
+          # The minifier drops quotes around attribute selectors, so accept both.
+          grep -Eq 'data-theme=("dark"|dark)' dist/assets/*.css
+          echo "Night mode bootstrap and dark token block are present."
+
       - name: Verify canonical domain and structured data
         run: |
           grep -q 'https://ownwise.og365capital.co.za/' dist/index.html
@@ -88,6 +118,19 @@ jobs:
           if (new Set(urls).size !== urls.length) throw new Error('Sitemap contains duplicate URLs.');
           console.log(`Validated ${urls.length} canonical sitemap URLs and homepage JSON-LD.`);
           NODE
+      - name: Verify transfer budget
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync, readdirSync, statSync } from 'node:fs';
+          const assets = readdirSync('dist/assets');
+          const bytes = (file) => statSync(`dist/assets/${file}`).size;
+          const js = assets.filter((f) => f.endsWith('.js')).reduce((n, f) => n + bytes(f), 0);
+          const css = assets.filter((f) => f.endsWith('.css')).reduce((n, f) => n + bytes(f), 0);
+          const limit = 1600 * 1024;
+          console.log(`JavaScript ${(js / 1024).toFixed(0)} KB, CSS ${(css / 1024).toFixed(0)} KB.`);
+          if (js + css > limit) throw new Error(`Bundle exceeds the ${limit / 1024} KB written budget.`);
+          NODE
+
       - name: Upload production build artifact
         uses: actions/upload-artifact@v4
         with:

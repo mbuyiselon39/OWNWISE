@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Library, FileText, Printer, Share2, BookOpen, Check, Info } from 'lucide-react';
 import { PageRoute } from '../types';
+import { Plate } from '../components/Plate';
 import { Crest, RuleOrnament } from '../components/Ornaments';
 import { DownloadCard } from '../components/DownloadShare';
 import { Reveal } from '../components/motion';
@@ -138,7 +139,7 @@ export const DownloadsPage: React.FC<Props> = ({ onNavigate, onOpenLesson }) => 
     <div>
       <section className="on-dark relative overflow-hidden bg-oxford text-paper">
         <div className="absolute inset-0" aria-hidden="true">
-          <img src="/images/archive-desk.jpg" alt="" className="h-full w-full object-cover opacity-30" />
+          <Plate name="archive-desk" alt="" sizes="100vw" className="h-full w-full object-cover opacity-30" />
           <div className="absolute inset-0 bg-gradient-to-r from-oxford-deep via-oxford/92 to-oxford/50" />
         </div>
         <div className="ow-hairline-gold" aria-hidden="true" />
@@ -173,7 +174,7 @@ export const DownloadsPage: React.FC<Props> = ({ onNavigate, onOpenLesson }) => 
             </button>
           </div>
           <p className="mt-5 font-mono-num text-[10px] uppercase tracking-[0.16em] text-paper/50">
-            No account · No email · Files generated locally · Revised 4 October 2026
+            No account · No email · Files generated locally · Revised 4 December 2026
           </p>
         </div>
       </section>

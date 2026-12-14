@@ -5,6 +5,7 @@ import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { SearchModal, AssessmentModal, CookieConsent, FirstShareModal, Toast } from './components/Modals';
 import { ReadingProgress } from './components/motion';
+import { BackToTop } from './components/BackToTop';
 import { HomePage } from './pages/HomePage';
 import {
   StartHerePage, LearningPathsPage, CoursesPage, GlossaryPage,
@@ -111,10 +112,15 @@ export function App() {
     applySeo(page, activeLesson ?? undefined);
   }, [page, activeLesson]);
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setSearchOpen(false); };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+  // The search dialog owns its own Escape handling and focus restoration.
+  // A global listener here would close it twice and fight the dialog for focus.
+  const closeSearch = useCallback(() => setSearchOpen(false), []);
+  // Remember the control that opened search so focus can return to it, even in
+  // browsers that do not focus a button on click.
+  const [searchTrigger, setSearchTrigger] = useState<HTMLElement | null>(null);
+  const openSearch = useCallback((trigger?: HTMLElement) => {
+    setSearchTrigger(trigger ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null));
+    setSearchOpen(true);
   }, []);
 
   const meta = SEO[page];
@@ -122,8 +128,14 @@ export function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-paper text-ink">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:rounded-sm focus:bg-oxford focus:px-4 focus:py-2 focus:text-paper"
+      >
+        Skip to main content
+      </a>
       <ReadingProgress />
-      <Header currentPage={page} onNavigate={navigate} onOpenSearch={() => setSearchOpen(true)} />
+      <Header currentPage={page} onNavigate={navigate} onOpenSearch={openSearch} />
 
       {page !== 'home' && !activeLesson && (
         <nav aria-label="Breadcrumb" className="on-dark bg-oxford text-paper border-b border-paper/10">
@@ -147,7 +159,7 @@ export function App() {
         </nav>
       )}
 
-      <main id="main-content" className="flex-1" key={activeLesson ? activeLesson.id : page}>
+      <main id="main-content" tabIndex={-1} className="flex-1" key={activeLesson ? activeLesson.id : page}>
         {page === 'home' && (
           <HomePage
             onNavigate={navigate}
@@ -162,7 +174,7 @@ export function App() {
         )}
         {page === 'lesson' && !activeLesson && <NotFoundPage onNavigate={navigate} />}
 
-        {page === 'library' && <LibraryPage onNavigate={navigate} onOpenSearch={() => setSearchOpen(true)} />}
+        {page === 'library' && <LibraryPage onNavigate={navigate} onOpenSearch={openSearch} />}
         {wing && <WingPage wing={wing} onNavigate={navigate} />}
         {page === 'reference' && <ReferencePage onNavigate={navigate} />}
         {page === 'archives' && <ArchivesPage onNavigate={navigate} />}
@@ -205,12 +217,14 @@ export function App() {
       </main>
 
       <Footer onNavigate={navigate} />
+      <BackToTop />
 
       <SearchModal
         isOpen={searchOpen}
-        onClose={() => setSearchOpen(false)}
+        onClose={closeSearch}
         onNavigate={navigate}
         onOpenLesson={openLesson}
+        trigger={searchTrigger}
       />
       <AssessmentModal isOpen={assessmentOpen} onClose={() => setAssessmentOpen(false)} onNavigate={navigate} />
       <FirstShareModal isOpen={firstShareOpen} onClose={() => setFirstShareOpen(false)} onNavigate={navigate} />
