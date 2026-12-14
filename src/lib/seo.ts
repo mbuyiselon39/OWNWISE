@@ -574,8 +574,8 @@ export function applySeo(route: PageRoute, lesson?: Lesson) {
     let el = document.head.querySelector(selector) as HTMLElement | null;
     if (!el) {
       el = document.createElement(selector.startsWith('meta') ? 'meta' : 'link');
-      const m = selector.match(/\[(name|property|rel)="([^"]+)"\]/);
-      if (m) el.setAttribute(m[1], m[2]);
+      const attrs = selector.matchAll(/\[(name|property|rel|hreflang)="([^"]+)"\]/g);
+      for (const match of attrs) el.setAttribute(match[1], match[2]);
       document.head.appendChild(el);
     }
     el.setAttribute(attr, value);
