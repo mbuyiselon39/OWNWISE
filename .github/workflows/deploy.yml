@@ -46,10 +46,18 @@ jobs:
           test -f dist/sitemap.xml
           test -f dist/ads.txt
           test -f dist/og-image.png
+          test -f dist/manifest.json
+          test -f dist/llms.txt
+          test -f dist/favicon.svg
+          test -f dist/_headers
+          test -f dist/_redirects
+          grep -q 'ca-pub-1433593703273242' dist/index.html
+          grep -q 'adsbygoogle.js' dist/index.html
           for img in library-hero archive-desk reading-room engraving; do
             test -f "dist/images/$img.jpg"
           done
           grep -q 'id="root"' dist/index.html
+          grep -q 'hreflang="en-ZA"' dist/index.html
           grep -q 'data-cfasync="false" type="module"' dist/index.html
           if grep -qE 'src=["\x27]/src/main\.tsx' dist/index.html; then
             echo "Development entry point leaked into production HTML; refusing deployment."
